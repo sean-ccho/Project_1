@@ -767,6 +767,34 @@ def spark_block(tickers: list[str], prices: dict[str, Any]) -> dict[str, str]:
     return out
 
 
+def swing_block(data_dir: Path, infos: dict[str, dict[str, Any]], *, with_prices: bool = True) -> dict[str, Any] | None:
+    """PT-스윙 계좌 (2026-11-29, paper_trading.pt_swing.load_view) — 관리자 내계좌 › PT-스윙 화면용.
+
+    accounts 목록에 넣지 않는다 — 목록 · 차트의 '보유' 표시(공개 화면)에 섞이지 않게.
+    계좌 파일이 없거나 실패하면 None (사이트는 '아직 기록 없음'). with_prices=False 면 SPY 비교 없이.
+    """
+    try:
+        from paper_trading import pt_swing
+
+        acct_dir = Path(data_dir) / Path(pt_swing.PARAMS["data_dir"]).name
+        if not (acct_dir / "account.json").exists():
+            return None
+        spy_open, spy_close = pt_swing.spy_prices("2y") if with_prices else (None, None)
+        view = pt_swing.load_view(acct_dir, spy_open, spy_close, infos)
+        if view is None:
+            return None
+        # 전략 이름은 PT-1 칸과 같게 이모지를 뗀다 ('📉 바닥반등' → '바닥반등' — 사이트 term() 이 영어로 바꾼다)
+        last = view.get("last_run") or {}
+        for row in [*view["positions"], *view["closed"], *view["orders"], *(last.get("buys") or []),
+                    *(last.get("candidates") or []), *(last.get("cancelled") or [])]:
+            if "strategy" in row:
+                row["strategy"] = _label(row.get("strategy"))
+        return view
+    except Exception as exc:  # noqa: BLE001 — 표시용
+        print(f"[web_export] PT-스윙 계좌 실패 (건너뜀): {exc}")
+        return None
+
+
 def build_dashboard(data_dir: Path | None = None, *, charts_from_git: bool = False,
                     with_prices: bool = True, with_insider: bool = True, with_isb: bool = True,
                     with_sqz: bool = True) -> dict[str, Any]:
@@ -857,6 +885,7 @@ def build_dashboard(data_dir: Path | None = None, *, charts_from_git: bool = Fal
         "repo": cfg.GITHUB_REPO_NAME,
         "max_positions": int(cfg.PAPER_TRADING_MAX_POSITIONS),
         "accounts": accounts,
+        "swing": swing_block(data_dir, infos, with_prices=with_prices),
         "candidates": candidates,
         "charts": charts,
         "all_charts": all_charts,

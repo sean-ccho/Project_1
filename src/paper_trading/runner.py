@@ -443,10 +443,19 @@ def run_unified_paper_trading(dry_run: bool = False, as_of: str | None = None, a
             if key in pos:
                 row[key] = pos[key]
 
+    # ── PT-스윙 (2달 스윙 시험 계좌, 2026-11-29) — 같은 밤 앞 스텝(--account pt_swing)이 돌았다. 표시만, 실패해도 메일은 나간다
+    swing_html = ""
+    try:
+        from paper_trading.pt_swing import email_section_for_dir
+
+        swing_html = email_section_for_dir(bar_date)
+    except Exception as exc:  # noqa: BLE001
+        print(f"[Unified PT] PT-스윙 메일 섹션 실패 (무시): {exc}")
+
     send_paper_trading_email(
         pt_result, positions, prices=prices,
         golden_cross=golden_cross, extra_html=dollar_html,
-        dollar_holdings=dollar_holdings,
+        dollar_holdings=dollar_holdings, swing_html=swing_html,
     )
     print("=" * 60)
     print("[Unified Paper Trading] 완료")

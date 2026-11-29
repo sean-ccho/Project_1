@@ -1,7 +1,8 @@
-"""페이퍼 트레이딩 계좌 정의 (account_engine 으로 도는 계좌: PT-SPY).
+"""페이퍼 트레이딩 계좌 정의 (account_engine 으로 도는 계좌: PT-SPY · PT-스윙).
 
-PT-1 은 engine.run_daily_trading 을 그대로 쓰고, PT-SPY 는 account_engine 을 쓴다.
-(PT-2 골든크로스 스윙·PT-3 일봉 단타는 2026-10-09, PT-1S·PT-1N 병행 계좌는 2026-10-31 제거)
+PT-1 은 engine.run_daily_trading 을 그대로 쓰고, PT-SPY · PT-스윙은 account_engine 을 쓴다.
+(PT-2 골든크로스 스윙·PT-3 일봉 단타는 2026-10-09, PT-1S·PT-1N 병행 계좌는 2026-10-31 제거,
+ PT-스윙 = 연구 SW1 '느린 PT-1' 2달 보유 시험 계좌는 2026-11-29 추가)
 """
 
 from __future__ import annotations
@@ -11,7 +12,7 @@ from pathlib import Path
 from types import ModuleType
 from typing import Any
 
-ACCOUNT_KEYS = ("pt_spy",)
+ACCOUNT_KEYS = ("pt_spy", "pt_swing")
 
 
 @dataclass
@@ -47,4 +48,8 @@ def get_profile(key: str) -> AccountProfile:
         from paper_trading import pt_spy
 
         return AccountProfile("pt_spy", "PT-SPY 지수 보유", pt_spy.PARAMS, pt_spy.WORKSHEETS, True, pt_spy)
+    if key == "pt_swing":
+        from paper_trading import pt_swing
+
+        return AccountProfile("pt_swing", pt_swing.LABEL, pt_swing.PARAMS, pt_swing.WORKSHEETS, True, pt_swing)
     raise ValueError(f"알 수 없는 계좌: {key} (가능: {', '.join(ACCOUNT_KEYS)})")

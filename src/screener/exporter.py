@@ -575,11 +575,13 @@ def send_paper_trading_email(
     golden_cross: list[dict] | None = None,
     extra_html: str = "",
     dollar_holdings: list[dict] | None = None,
+    swing_html: str = "",
 ) -> bool:
     """페이퍼 트레이딩 매수/매도 결과를 이메일로 발송한다. extra_html 은 SPY 비교 표 바로 아래에 넣는다 ($5,000 계좌).
 
     dollar_holdings(계좌×보유 종목 줄)가 있으면 $5,000 계좌 요약 아래에 보유 표 하나로 합쳐 보여 주고,
     따로 있던 '현재 보유 현황' 표는 그리지 않는다.
+    swing_html: PT-스윙 계좌 섹션 (pt_swing.email_section_html) — PT-1 매매 · 보유 다음, 오늘의 후보 앞에 넣는다.
     """
     if not EMAIL_ENABLED:
         return False
@@ -1259,6 +1261,7 @@ def send_paper_trading_email(
 {defer_skip_html}
 {"" if dollar_holdings else holdings_html}
 {holdings_charts_html}
+{swing_html}
 {candidates_html}
 {golden_cross_html}
 {squeeze_html}

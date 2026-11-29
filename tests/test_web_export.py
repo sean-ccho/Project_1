@@ -280,3 +280,22 @@ def test_spark_block_weekly_shape_for_dashboard_stocks() -> None:
     out = wd.spark_block(["BRK.B", "NONE"], {"BRK-B": up})
     assert list(out) == ["BRK.B"] and len(out["BRK.B"]) == SPARK_WEEKS
     assert wd.spark_block(["BRK.B"], {}) == {}
+
+
+def test_swing_block_reads_account_dir_or_none(tmp_path: Path) -> None:
+    """2026-11-29 PT-스윙 — data/paper_trading/pt_swing 계좌 파일 → swing 칸 (없으면 None, 사이트는 '아직 기록 없음')."""
+    assert wd.swing_block(tmp_path, {}, with_prices=False) is None
+    d = tmp_path / "pt_swing"
+    d.mkdir()
+    (d / "positions.json").write_text(json.dumps([{
+        "ticker": "BBB", "entry_price": 100.0, "entry_date": "2026-01-06", "shares": 10.0, "last_close": 110.0,
+        "bars_held": 2}]), encoding="utf-8")
+    (d / "trades.json").write_text("[]", encoding="utf-8")
+    (d / "account.json").write_text(json.dumps({
+        "initial_capital": 5000.0, "cash": 3999.0, "pending": [],
+        "equity_history": [{"date": "2026-01-06", "equity": 4999.0}, {"date": "2026-01-07", "equity": 5099.0}]}),
+        encoding="utf-8")
+    v = wd.swing_block(tmp_path, {"BBB": {"company": "Bee Inc"}}, with_prices=False)
+    assert v["key"] == "pt_swing" and v["equity"] == 5099.0 and v["spy_equity"] is None
+    assert v["positions"][0]["company"] == "Bee Inc" and v["positions"][0]["bars_left"] == 40
+    json.dumps(v)

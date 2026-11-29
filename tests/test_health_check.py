@@ -53,7 +53,7 @@ def _failed(result) -> list[str]:
 def test_healthy_run_passes_and_records_expected_state(tmp_path):
     r = _run(tmp_path)
     assert r["status"] == "healthy", _failed(r)
-    assert r["expected"] == {"pt1": "2026-10-09", "pt_spy": "2026-10-09"}
+    assert r["expected"] == {"pt1": "2026-10-09", "pt_spy": "2026-10-09", "pt_swing": "2026-10-09"}
 
 
 def test_state_not_advanced_fails(tmp_path):
@@ -241,6 +241,20 @@ def test_pt_spy_data_delay_only_warns(tmp_path):
 def test_pt_spy_stale_without_delay_log_still_fails(tmp_path):
     r = _run(tmp_path, states={"pt_spy": "2026-10-08"})
     assert _failed(r) == ["pt_spy 상태"]
+
+
+def test_pt_swing_checked_like_pt_spy(tmp_path):
+    """2026-11-29 PT-스윙: 상태 파일 · 계좌 파일 · 스텝 로그를 PT-SPY 처럼 본다 (데이터 지연은 경고)."""
+    assert "paper_trading_pt_swing.log" in hc.STEP_LOGS
+    assert _failed(_run(tmp_path / "a", states={"pt_swing": None})) == ["pt_swing 상태"]
+    assert _failed(_run(tmp_path / "b", states={"pt_swing": "2026-10-08"})) == ["pt_swing 상태"]
+    delayed = _run(tmp_path / "c", states={"pt_swing": "2026-10-08"},
+                   logs={"paper_trading_pt_swing.log": "SPY 2026-10-09 일봉이 없어 건너뜀 (데이터 지연)\n"})
+    assert delayed["status"] == "warning" and _failed(delayed) == []
+    data, log_root = _layout(tmp_path / "d")
+    (data / "pt_swing" / "account.json").unlink()
+    r = hc.run_health_check(data, "2026-10-12", log_root=log_root, now=NOW)
+    assert _failed(r) == ["pt_swing/account.json"]
 
 
 def test_pt1_stale_with_delay_text_still_fails(tmp_path):

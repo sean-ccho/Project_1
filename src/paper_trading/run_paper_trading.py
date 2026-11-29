@@ -10,6 +10,7 @@ GitHub Actions 실행 순서:
 로컬 실행:
   PYTHONPATH=.:src python src/paper_trading/run_paper_trading.py                 # PT-1 (기존)
   PYTHONPATH=.:src python src/paper_trading/run_paper_trading.py --account pt_spy  # PT-SPY SPY 보유 기준선
+  PYTHONPATH=.:src python src/paper_trading/run_paper_trading.py --account pt_swing  # PT-스윙 2달 스윙 (메일은 PT-1 메일 안)
   ... --dry-run [--as-of 2026-09-29]   # 저장·시트·이메일 없이 결과만 출력
 """
 from __future__ import annotations
@@ -26,13 +27,14 @@ if str(_src_dir) not in sys.path:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="페이퍼 트레이딩 실행")
-    parser.add_argument("--account", choices=["pt1", "pt_spy", "all"], default="pt1",
-                        help="pt1=기존, pt_spy=SPY 보유 기준선, all=전부(pt1·pt_spy)")
+    parser.add_argument("--account", choices=["pt1", "pt_spy", "pt_swing", "all"], default="pt1",
+                        help="pt1=기존, pt_spy=SPY 보유 기준선, pt_swing=2달 스윙, all=전부(pt_swing·pt1·pt_spy)")
     parser.add_argument("--dry-run", action="store_true", help="파일 저장·시트·이메일 없이 결과만 출력")
     parser.add_argument("--as-of", default=None, help="거래일 강제 지정 (YYYY-MM-DD)")
     args = parser.parse_args()
 
-    accounts = ["pt1", "pt_spy"] if args.account == "all" else [args.account]
+    # PT-스윙을 PT-1 보다 먼저 — PT-1 메일이 그날 스윙 계좌 섹션을 읽는다 (워크플로 순서와 같게)
+    accounts = ["pt_swing", "pt1", "pt_spy"] if args.account == "all" else [args.account]
     for key in accounts:
         if key == "pt1":
             from paper_trading.runner import run_unified_paper_trading
