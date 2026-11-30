@@ -1,0 +1,87 @@
+{
+  "account": "pt_swing",
+  "version": "pt-swing-v1",
+  "initial_capital": 5000.0,
+  "cash": 5000.0,
+  "pending": [
+    {
+      "side": "BUY",
+      "ticker": "NVDA",
+      "signal_date": "2026-11-27",
+      "signal_close": 150.49000549316406,
+      "rank": 0,
+      "score": 0.5968,
+      "strategy": "📉 바닥반등",
+      "star_rating": "★★★★★ (6.0)",
+      "sector": "Technology",
+      "atr": 0.0,
+      "setup": "swing",
+      "meta": {}
+    }
+  ],
+  "equity_history": [
+    {
+      "date": "2026-11-27",
+      "equity": 5000.0,
+      "cash": 5000.0,
+      "positions": 0
+    }
+  ],
+  "last_run": {
+    "date": "2026-11-27",
+    "buys": [],
+    "sells": [],
+    "cancelled": [],
+    "orders": [
+      {
+        "side": "BUY",
+        "ticker": "NVDA",
+        "signal_close": 150.49000549316406,
+        "strategy": "📉 바닥반등",
+        "sector": "Technology",
+        "score": 0.5968
+      }
+    ],
+    "candidates": [
+      {
+        "ticker": "NVDA",
+        "score": 0.5968,
+        "strategy": "📉 바닥반등",
+        "sector": "Technology",
+        "close": 150.49000549316406
+      },
+      {
+        "ticker": "MS",
+        "score": 0.5967,
+        "strategy": "📉 바닥반등",
+        "sector": "Financial Services",
+        "close": 170.8800048828125
+      },
+      {
+        "ticker": "GS",
+        "score": 0.5788,
+        "strategy": "📉 바닥반등",
+        "sector": "Financial Services",
+        "close": 812.8699951171875
+      },
+      {
+        "ticker": "FCX",
+        "score": 0.5699,
+        "strategy": "📉 바닥반등",
+        "sector": "Basic Materials",
+        "close": 50.77000045776367
+      },
+      {
+        "ticker": "COF",
+        "score": 0.5584,
+        "strategy": "📉 바닥반등",
+        "sector": "Financial Services",
+        "close": 184.92999267578125
+      }
+    ],
+    "actions": [],
+    "regime": "bear",
+    "skip": null,
+    "pool": 10
+  }
+}
