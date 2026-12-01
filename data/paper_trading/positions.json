@@ -22,11 +22,26 @@
     "star_rating": "★★★★★ (6.2)",
     "ccs_score": 0.5967,
     "sector": "Financial Services",
-    "highest_price": 170.8800048828125,
+    "highest_price": 172.1300048828125,
     "defer_count": 0,
     "trailing_stop_override": null,
     "last_defer_date": null,
     "defer_debug": null,
     "entry_rsi": 39.52998344132794
+  },
+  {
+    "ticker": "AMGN",
+    "entry_price": 466.5199890136719,
+    "entry_date": "2026-11-30",
+    "strategy": "📈 모멘텀",
+    "star_rating": "★★★★★ (12.5)",
+    "ccs_score": 0.6512,
+    "sector": "Healthcare",
+    "highest_price": 466.5199890136719,
+    "defer_count": 0,
+    "trailing_stop_override": null,
+    "last_defer_date": null,
+    "defer_debug": null,
+    "entry_rsi": 57.687991444776905
   }
 ]
