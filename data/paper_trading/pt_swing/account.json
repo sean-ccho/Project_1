@@ -2,23 +2,8 @@
   "account": "pt_swing",
   "version": "pt-swing-v1",
   "initial_capital": 5000.0,
-  "cash": 3180.55,
-  "pending": [
-    {
-      "side": "BUY",
-      "ticker": "COF",
-      "signal_date": "2026-12-01",
-      "signal_close": 182.5399932861328,
-      "rank": 0,
-      "score": 0.4965,
-      "strategy": "📉 바닥반등",
-      "star_rating": "★★★★★ (7.0)",
-      "sector": "Financial Services",
-      "atr": 0.0,
-      "setup": "swing",
-      "meta": {}
-    }
-  ],
+  "cash": 2266.64,
+  "pending": [],
   "equity_history": [
     {
       "date": "2026-11-27",
@@ -37,46 +22,37 @@
       "equity": 5053.83,
       "cash": 3180.55,
       "positions": 2
+    },
+    {
+      "date": "2026-12-02",
+      "equity": 5056.16,
+      "cash": 2266.64,
+      "positions": 3
     }
   ],
   "last_run": {
-    "date": "2026-12-01",
+    "date": "2026-12-02",
     "buys": [
       {
-        "ticker": "AMGN",
-        "entry_date": "2026-12-01",
-        "entry_price": 466.86,
-        "shares": 2.0,
-        "spent": 934.65,
-        "strategy": "📈 모멘텀",
-        "sector": "Healthcare",
-        "ccs_score": 0.6512
+        "ticker": "COF",
+        "entry_date": "2026-12-02",
+        "entry_price": 182.9,
+        "shares": 5.0,
+        "spent": 915.41,
+        "strategy": "📉 바닥반등",
+        "sector": "Financial Services",
+        "ccs_score": 0.4965
       }
     ],
     "sells": [],
     "cancelled": [],
-    "orders": [
-      {
-        "side": "BUY",
-        "ticker": "COF",
-        "signal_close": 182.5399932861328,
-        "strategy": "📉 바닥반등",
-        "sector": "Financial Services",
-        "score": 0.4965
-      }
+    "orders": [],
+    "candidates": [],
+    "actions": [
+      "NVDA 배당 주당 $0.2500 → $1.50 (2026-12-02 배당락)"
     ],
-    "candidates": [
-      {
-        "ticker": "COF",
-        "score": 0.4965,
-        "strategy": "📉 바닥반등",
-        "sector": "Financial Services",
-        "close": 182.5399932861328
-      }
-    ],
-    "actions": [],
     "regime": "neutral",
     "skip": null,
-    "pool": 1
+    "pool": 0
   }
 }
