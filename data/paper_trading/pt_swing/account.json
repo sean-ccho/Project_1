@@ -3,7 +3,22 @@
   "version": "pt-swing-v1",
   "initial_capital": 5000.0,
   "cash": 2266.64,
-  "pending": [],
+  "pending": [
+    {
+      "side": "BUY",
+      "ticker": "APP",
+      "signal_date": "2026-12-03",
+      "signal_close": 400.8299865722656,
+      "rank": 0,
+      "score": 0.5723,
+      "strategy": "📈 모멘텀",
+      "star_rating": "★★★★★ (10.5)",
+      "sector": "Communication Services",
+      "atr": 0.0,
+      "setup": "swing",
+      "meta": {}
+    }
+  ],
   "equity_history": [
     {
       "date": "2026-11-27",
@@ -28,31 +43,41 @@
       "equity": 5056.16,
       "cash": 2266.64,
       "positions": 3
+    },
+    {
+      "date": "2026-12-03",
+      "equity": 5022.4,
+      "cash": 2266.64,
+      "positions": 3
     }
   ],
   "last_run": {
-    "date": "2026-12-02",
-    "buys": [
-      {
-        "ticker": "COF",
-        "entry_date": "2026-12-02",
-        "entry_price": 182.9,
-        "shares": 5.0,
-        "spent": 915.41,
-        "strategy": "📉 바닥반등",
-        "sector": "Financial Services",
-        "ccs_score": 0.4965
-      }
-    ],
+    "date": "2026-12-03",
+    "buys": [],
     "sells": [],
     "cancelled": [],
-    "orders": [],
-    "candidates": [],
-    "actions": [
-      "NVDA 배당 주당 $0.2500 → $1.50 (2026-12-02 배당락)"
+    "orders": [
+      {
+        "side": "BUY",
+        "ticker": "APP",
+        "signal_close": 400.8299865722656,
+        "strategy": "📈 모멘텀",
+        "sector": "Communication Services",
+        "score": 0.5723
+      }
     ],
+    "candidates": [
+      {
+        "ticker": "APP",
+        "score": 0.5723,
+        "strategy": "📈 모멘텀",
+        "sector": "Communication Services",
+        "close": 400.8299865722656
+      }
+    ],
+    "actions": [],
     "regime": "neutral",
     "skip": null,
-    "pool": 0
+    "pool": 1
   }
 }
