@@ -11,8 +11,8 @@
     "setup": "swing",
     "highest_price": 159.98,
     "highest_close": 156.67,
-    "last_close": 150.57000732421875,
-    "bars_held": 3,
+    "last_close": 138.80999755859375,
+    "bars_held": 4,
     "signal_date": "2026-11-27",
     "signal_close": 150.49000549316406,
     "atr_at_signal": 0.0,
@@ -21,7 +21,7 @@
     "target_price": null,
     "hold_bars": 42,
     "planned_exit": "2027-02-01",
-    "last_bar_date": "2026-12-03",
+    "last_bar_date": "2026-12-04",
     "dividend_cash": 1.5,
     "dividends_paid": [
       "2026-12-02"
@@ -37,10 +37,10 @@
     "ccs_score": 0.6512,
     "sector": "Healthcare",
     "setup": "swing",
-    "highest_price": 485.99,
-    "highest_close": 482.4,
-    "last_close": 477.5199890136719,
-    "bars_held": 2,
+    "highest_price": 488.53,
+    "highest_close": 485.35,
+    "last_close": 485.3500061035156,
+    "bars_held": 3,
     "signal_date": "2026-11-30",
     "signal_close": 466.5199890136719,
     "atr_at_signal": 0.0,
@@ -49,7 +49,7 @@
     "target_price": null,
     "hold_bars": 42,
     "planned_exit": "2027-02-02",
-    "last_bar_date": "2026-12-03"
+    "last_bar_date": "2026-12-04"
   },
   {
     "ticker": "COF",
@@ -63,8 +63,8 @@
     "setup": "swing",
     "highest_price": 186.86,
     "highest_close": 182.9,
-    "last_close": 179.4600067138672,
-    "bars_held": 1,
+    "last_close": 177.08999633789062,
+    "bars_held": 2,
     "signal_date": "2026-12-01",
     "signal_close": 182.5399932861328,
     "atr_at_signal": 0.0,
@@ -73,6 +73,30 @@
     "target_price": null,
     "hold_bars": 42,
     "planned_exit": "2027-02-03",
-    "last_bar_date": "2026-12-03"
+    "last_bar_date": "2026-12-04"
+  },
+  {
+    "ticker": "APP",
+    "entry_price": 398.0,
+    "entry_date": "2026-12-04",
+    "shares": 2.0,
+    "strategy": "📈 모멘텀",
+    "star_rating": "★★★★★ (10.5)",
+    "ccs_score": 0.5723,
+    "sector": "Communication Services",
+    "setup": "swing",
+    "highest_price": 408.87,
+    "highest_close": 398.0,
+    "last_close": 387.489990234375,
+    "bars_held": 0,
+    "signal_date": "2026-12-03",
+    "signal_close": 400.8299865722656,
+    "atr_at_signal": 0.0,
+    "version": "pt-swing-v1",
+    "stop_price": null,
+    "target_price": null,
+    "hold_bars": 42,
+    "planned_exit": "2027-02-05",
+    "last_bar_date": "2026-12-04"
   }
 ]

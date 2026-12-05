@@ -2,18 +2,18 @@
   "account": "pt_swing",
   "version": "pt-swing-v1",
   "initial_capital": 5000.0,
-  "cash": 2266.64,
+  "cash": 1469.84,
   "pending": [
     {
       "side": "BUY",
-      "ticker": "APP",
-      "signal_date": "2026-12-03",
-      "signal_close": 400.8299865722656,
+      "ticker": "QCOM",
+      "signal_date": "2026-12-04",
+      "signal_close": 161.97000122070312,
       "rank": 0,
-      "score": 0.5723,
-      "strategy": "📈 모멘텀",
-      "star_rating": "★★★★★ (10.5)",
-      "sector": "Communication Services",
+      "score": 0.5966,
+      "strategy": "📉 바닥반등",
+      "star_rating": "★★★★★ (6.8)",
+      "sector": "Technology",
       "atr": 0.0,
       "setup": "swing",
       "meta": {}
@@ -49,35 +49,59 @@
       "equity": 5022.4,
       "cash": 2266.64,
       "positions": 3
+    },
+    {
+      "date": "2026-12-04",
+      "equity": 4933.83,
+      "cash": 1469.84,
+      "positions": 4
     }
   ],
   "last_run": {
-    "date": "2026-12-03",
-    "buys": [],
+    "date": "2026-12-04",
+    "buys": [
+      {
+        "ticker": "APP",
+        "entry_date": "2026-12-04",
+        "entry_price": 398.0,
+        "shares": 2.0,
+        "spent": 796.8,
+        "strategy": "📈 모멘텀",
+        "sector": "Communication Services",
+        "ccs_score": 0.5723
+      }
+    ],
     "sells": [],
     "cancelled": [],
     "orders": [
       {
         "side": "BUY",
-        "ticker": "APP",
-        "signal_close": 400.8299865722656,
-        "strategy": "📈 모멘텀",
-        "sector": "Communication Services",
-        "score": 0.5723
+        "ticker": "QCOM",
+        "signal_close": 161.97000122070312,
+        "strategy": "📉 바닥반등",
+        "sector": "Technology",
+        "score": 0.5966
       }
     ],
     "candidates": [
       {
-        "ticker": "APP",
-        "score": 0.5723,
-        "strategy": "📈 모멘텀",
-        "sector": "Communication Services",
-        "close": 400.8299865722656
+        "ticker": "QCOM",
+        "score": 0.5966,
+        "strategy": "📉 바닥반등",
+        "sector": "Technology",
+        "close": 161.97000122070312
+      },
+      {
+        "ticker": "GS",
+        "score": 0.4641,
+        "strategy": "📉 바닥반등",
+        "sector": "Financial Services",
+        "close": 819.5
       }
     ],
     "actions": [],
-    "regime": "neutral",
+    "regime": "bear",
     "skip": null,
-    "pool": 1
+    "pool": 2
   }
 }
