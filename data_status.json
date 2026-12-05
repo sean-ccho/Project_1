@@ -1,0 +1,333 @@
+{
+ "schema": 1,
+ "generated": "2026-12-05T00:33-05:00",
+ "date": "2026-12-04",
+ "files": {
+  "sp500": {
+   "label": "전체분석 · S&P 500",
+   "date": "2026-12-04",
+   "generated": "2026-12-04T22:39:00-05:00",
+   "rows": [
+    {
+     "key": "items",
+     "label": "종목",
+     "got": 500,
+     "zero_red": true,
+     "prev": 500
+    },
+    {
+     "key": "price",
+     "label": "가격",
+     "got": 500,
+     "want": 500,
+     "floor": 0.95
+    },
+    {
+     "key": "isb",
+     "label": "ISB 라벨",
+     "got": 500,
+     "want": 500,
+     "floor": 0.95
+    },
+    {
+     "key": "sqz",
+     "label": "SQZ 모멘텀",
+     "got": 500,
+     "want": 500,
+     "floor": 0.95
+    },
+    {
+     "key": "mcap",
+     "label": "시가총액",
+     "got": 500,
+     "want": 500,
+     "floor": 0.9
+    },
+    {
+     "key": "health",
+     "label": "재무(헬스체크)",
+     "got": 499,
+     "want": 500,
+     "floor": 0.95
+    },
+    {
+     "key": "insider",
+     "label": "내부자 거래",
+     "got": 500,
+     "want": 500,
+     "floor": 0.9
+    },
+    {
+     "key": "jump",
+     "label": "하루 ±50% (시총 $10B+)",
+     "got": 0,
+     "max": 0,
+     "prev": 0
+    }
+   ]
+  },
+  "nasdaq": {
+   "label": "전체분석 · 나스닥·NYSE",
+   "date": "2026-12-04",
+   "generated": "2026-12-05T00:31:22-05:00",
+   "rows": [
+    {
+     "key": "items",
+     "label": "종목",
+     "got": 4816,
+     "zero_red": true,
+     "prev": 4817
+    },
+    {
+     "key": "price",
+     "label": "가격",
+     "got": 4816,
+     "want": 4816,
+     "floor": 0.95
+    },
+    {
+     "key": "isb",
+     "label": "ISB 라벨",
+     "got": 4816,
+     "want": 4816,
+     "floor": 0.95
+    },
+    {
+     "key": "sqz",
+     "label": "SQZ 모멘텀",
+     "got": 4816,
+     "want": 4816,
+     "floor": 0.95
+    },
+    {
+     "key": "mcap",
+     "label": "시가총액",
+     "got": 4779,
+     "want": 4816,
+     "floor": 0.9
+    },
+    {
+     "key": "health",
+     "label": "재무(헬스체크)",
+     "got": 4554,
+     "want": 4816,
+     "floor": 0.85
+    },
+    {
+     "key": "insider",
+     "label": "내부자 거래",
+     "got": 4816,
+     "want": 4816,
+     "floor": 0.9
+    },
+    {
+     "key": "jump",
+     "label": "하루 ±50% (시총 $10B+)",
+     "got": 0,
+     "max": 0,
+     "prev": 0
+    }
+   ]
+  },
+  "new": {
+   "label": "전체분석 · 신규상장",
+   "date": "2026-12-04",
+   "generated": "2026-12-05T00:31:23-05:00",
+   "rows": [
+    {
+     "key": "items",
+     "label": "종목",
+     "got": 126,
+     "zero_red": true,
+     "prev": 128
+    },
+    {
+     "key": "price",
+     "label": "가격",
+     "got": 126,
+     "want": 126,
+     "floor": 0.95
+    },
+    {
+     "key": "isb",
+     "label": "ISB 라벨",
+     "got": 126,
+     "want": 126,
+     "floor": 0.95
+    },
+    {
+     "key": "sqz",
+     "label": "SQZ 모멘텀",
+     "got": 126,
+     "want": 126,
+     "floor": 0.95
+    },
+    {
+     "key": "mcap",
+     "label": "시가총액",
+     "got": 119,
+     "want": 126,
+     "floor": 0.9
+    },
+    {
+     "key": "health",
+     "label": "재무(헬스체크)",
+     "got": 59,
+     "prev": 59
+    },
+    {
+     "key": "insider",
+     "label": "내부자 거래",
+     "got": 126,
+     "want": 126,
+     "floor": 0.9
+    },
+    {
+     "key": "jump",
+     "label": "하루 ±50% (시총 $10B+)",
+     "got": 0,
+     "max": 0,
+     "prev": 0
+    }
+   ]
+  },
+  "extra": {
+   "label": "전체분석 · 번외",
+   "date": "2026-12-04",
+   "generated": "2026-12-04T22:31:42-05:00",
+   "rows": [
+    {
+     "key": "items",
+     "label": "종목",
+     "got": 1,
+     "zero_red": true,
+     "prev": 1
+    },
+    {
+     "key": "price",
+     "label": "가격",
+     "got": 1,
+     "want": 1,
+     "floor": 0.95
+    },
+    {
+     "key": "isb",
+     "label": "ISB 라벨",
+     "got": 1,
+     "want": 1,
+     "floor": 0.95
+    },
+    {
+     "key": "sqz",
+     "label": "SQZ 모멘텀",
+     "got": 1,
+     "want": 1,
+     "floor": 0.95
+    },
+    {
+     "key": "mcap",
+     "label": "시가총액",
+     "got": 1,
+     "want": 1,
+     "floor": 0.9
+    },
+    {
+     "key": "health",
+     "label": "재무(헬스체크)",
+     "got": 1,
+     "prev": 1
+    },
+    {
+     "key": "jump",
+     "label": "하루 ±50% (시총 $10B+)",
+     "got": 0,
+     "max": 0,
+     "prev": 0
+    }
+   ]
+  },
+  "ca": {
+   "label": "전체분석 · 캐나다",
+   "date": "2026-12-04",
+   "generated": "2026-12-04T18:29:43-05:00",
+   "rows": [
+    {
+     "key": "items",
+     "label": "종목",
+     "got": 1934,
+     "zero_red": true,
+     "prev": 1935
+    },
+    {
+     "key": "price",
+     "label": "가격",
+     "got": 1934,
+     "want": 1934,
+     "floor": 0.95
+    },
+    {
+     "key": "isb",
+     "label": "ISB 라벨",
+     "got": 1934,
+     "want": 1934,
+     "floor": 0.95
+    },
+    {
+     "key": "sqz",
+     "label": "SQZ 모멘텀",
+     "got": 1934,
+     "want": 1934,
+     "floor": 0.95
+    },
+    {
+     "key": "mcap",
+     "label": "시가총액",
+     "got": 1924,
+     "want": 1934,
+     "floor": 0.9
+    },
+    {
+     "key": "health",
+     "label": "재무(헬스체크)",
+     "got": 1661,
+     "want": 1934,
+     "floor": 0.75
+    },
+    {
+     "key": "jump",
+     "label": "하루 ±50% (시총 $10B+)",
+     "got": 0,
+     "max": 0,
+     "prev": 0
+    }
+   ]
+  },
+  "value_model": {
+   "label": "예측 모델",
+   "date": "2026-12-04",
+   "generated": "2026-12-05T00:33-05:00",
+   "rows": [
+    {
+     "key": "computed",
+     "label": "계산된 종목",
+     "got": 2072,
+     "want": 2072,
+     "floor": 0.5
+    }
+   ]
+  },
+  "congress": {
+   "label": "국회의원 거래",
+   "date": "2026-12-04",
+   "generated": "2026-12-04T22:31:09-05:00",
+   "rows": [
+    {
+     "key": "recent",
+     "label": "최근 30일 신고",
+     "got": 367,
+     "prev": 358
+    }
+   ]
+  }
+ }
+}
