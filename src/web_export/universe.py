@@ -173,7 +173,8 @@ def write_payloads(out_dir: Path, payloads: list[dict[str, Any]],
                    details: Mapping[str, dict[str, Any]] | None = None,
                    market: dict[str, Any] | None = None,
                    congress: Mapping[str, list[dict[str, Any]]] | None = None,
-                   splits: Mapping[str, list[tuple[str, float]]] | None = None) -> dict[str, int]:
+                   splits: Mapping[str, list[tuple[str, float]]] | None = None,
+                   season: Mapping[str, dict[str, Any]] | None = None) -> dict[str, int]:
     """{key}.json 과 stocks/{티커}.json 을 쓴다 → {파일: 바이트}. 같은 티커가 두 시장에 있으면 앞의 것.
 
     about: 티커 → 회사 소개(영어, yfinance). 종목 파일에만 싣는다 (시장 파일에 넣으면 목록이 몇 MB 커진다).
@@ -181,6 +182,7 @@ def write_payloads(out_dir: Path, payloads: list[dict[str, Any]],
     market: 오늘 탭 '시장 한눈에' · '실적 발표 일정' (market.json, 2026-11-03). None 이면 안 쓴다.
     congress: 티커 → 국회의원 거래 신고 12개월 (종목 파일의 congress, 2026-11-06 — data.congress_trades). 없는 종목은 키를 안 쓴다.
     splits: 티커 → 상장 이후 분할 기록 (2026-11-18) — 종목 파일 splits, 90일 안 분할은 목록 칸 split 으로도. 없으면 키를 안 쓴다.
+    season: 티커 → 월 수익률 전체 기간 (종목 파일 season, 2026-12-03 — web_export/seasonality.py). 없는 종목은 키를 안 쓴다.
     """
     for p in payloads:   # 목록 칸 split 먼저 (시장 파일에도 들어가게)
         for ticker, info in p["items"].items():
@@ -213,6 +215,8 @@ def write_payloads(out_dir: Path, payloads: list[dict[str, Any]],
             cong = (congress or {}).get(ticker) or (congress or {}).get(ticker.replace(".", "-"))
             if cong:
                 one["congress"] = cong
+            if season and season.get(ticker):
+                one["season"] = season[ticker]
             (stocks_dir / f"{ticker}.json").write_text(
                 json.dumps(one, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
     sizes["stocks/"] = len(written)

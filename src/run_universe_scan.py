@@ -47,6 +47,7 @@ from screener.features import compute_features_snapshot
 from screener.fundamentals_guard import SNAPSHOT_DIR, fetch_with_retry, fill_from_previous_snapshot
 from screener.processing import apply_neutralization
 from screener.signals import attach_signals_and_sort
+from web_export import seasonality
 from web_export.market_summary import price_stats, volume_stats
 
 SHEET_SP500 = "[SP500 전체]"
@@ -810,7 +811,8 @@ def canada_market(listings: pd.DataFrame, prev_dir: Path) -> dict[str, Any] | No
             "details": local_details(ranked, items, bar_date),
             "market": market,
             "sheet": ca_sheet_frame(ranked, isb, sqz) if not ranked.empty else None,
-            "snapshot": snapshot_frame([ranked, res["young_fund"]])}
+            "snapshot": snapshot_frame([ranked, res["young_fund"]]),
+            "close": res.get("close")}   # 5년 일봉 종가 — 계절성 (canada_main)
 
 
 def canada_summary(items: Mapping[str, Mapping[str, Any]], stats: Mapping[str, Mapping[str, Any]],
@@ -857,7 +859,20 @@ def canada_main(args: argparse.Namespace) -> int:
     _log(f"{CA_LABEL} 분석 끝", start)
     if res is None:
         return 1
-    sizes = write_payloads(args.out_dir, [res["payload"]], res["about"], res["details"], res.get("market"), splits=SPLITS)
+    # 계절성 (2026-12-03, 표시 전용) — 미국 전체분석과 같은 계산, 비교 기준은 XIC.TO (캐시는 canada-data snapshot)
+    season_blocks: dict[str, dict[str, Any]] = {}
+    try:
+        season_blocks, fields, bench = seasonality.run(
+            res.get("close"), list(res["payload"]["items"]), res["payload"].get("bar_date"), args.prev_dir, args.out_dir,
+            bench=(seasonality.BENCH_CA,), budget_sec=args.season_budget)
+        seasonality.attach([res["payload"]], fields)
+        if res.get("market") is not None and bench:
+            res["market"]["season_bench"] = bench
+    except Exception as exc:  # noqa: BLE001 — 표시 전용, 카드 · 정렬만 빠진다
+        print(f"[{CA_LABEL}] 계절성 실패 (건너뜀): {exc}")
+    _log(f"{CA_LABEL} 계절성 끝", start)
+    sizes = write_payloads(args.out_dir, [res["payload"]], res["about"], res["details"], res.get("market"), splits=SPLITS,
+                           season=season_blocks)
     print(f"[{CA_LABEL}] 회사 소개 {len(res['about'])}종목 · 종목 상세 {len(res['details'])}종목 · "
           f"market.json {'있음' if res.get('market') else '없음'} · 웹 파일: {sizes}")
     if not res["snapshot"].empty:
@@ -889,6 +904,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="이 밤 받은 5년 종가를 이 파일로 — 같은 job 의 예측 모델이 다시 받지 않게 (universe-data 에 안 올림)")
     ap.add_argument("--detail-budget", type=float, default=DETAIL_BUDGET_SEC,
                     help="분기 실적 · 의견 수를 받는 초 (0 = 안 받고 캐시만)")
+    ap.add_argument("--season-budget", type=float, default=seasonality.BUDGET_SEC,
+                    help="계절성 — 5년보다 오래된 월봉을 받는 초 (0 = 안 받고 캐시만)")
     args = ap.parse_args(argv)
     if args.market == CA_KEY:
         return canada_main(args)
@@ -1008,6 +1025,25 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[전체분석] 5년 종가 {n}종목 → {args.px_out} (예측 모델이 다시 받지 않게)")
         except Exception as exc:  # noqa: BLE001 — 못 쓰면 예측 모델이 전처럼 직접 받는다
             print(f"[전체분석] 5년 종가 파일 못 씀 (예측 모델이 직접 받음): {exc}")
+    # 계절성 (2026-12-03, 표시 전용) — 이 밤 5년 일봉 + 그 전 월봉 캐시 → 종목 파일 season · 목록 칸 · market.json 비교 기준.
+    # 번외(캐나다 상장 등)는 일봉이 여기 없어서 월봉으로, 그 기준 XIC.TO 도 같이
+    season_blocks: dict[str, dict[str, Any]] = {}
+    season_fields: dict[str, dict[str, Any]] = {}
+    season_bench: dict[str, Any] = {}
+    if closes:
+        try:
+            parts = [c for c in closes if c is not None and not c.empty]
+            close_all = pd.concat(parts, axis=1) if parts else None
+            if close_all is not None:
+                close_all = close_all.loc[:, ~close_all.columns.duplicated()]
+            real = [d for d in bar_dates if d]
+            season_blocks, season_fields, season_bench = seasonality.run(
+                close_all, [*web_items, *young_items], max(real) if real else None, args.prev_dir, args.out_dir,
+                monthly_only=list((extra_payload or {}).get("items", {})),
+                bench=(seasonality.BENCH_US, seasonality.BENCH_CA), budget_sec=args.season_budget)
+        except Exception as exc:  # noqa: BLE001 — 표시 전용, 카드 · 정렬만 빠진다
+            print(f"[계절성] 실패 (건너뜀): {exc}")
+        _log("계절성 끝", start)
     del closes
 
     if young_parts:
@@ -1037,9 +1073,13 @@ def main(argv: list[str] | None = None) -> int:
         _log("투자자 한눈에 끝", start)
     cong_sum, cong_tx = load_congress(args.out_dir)
     n_cong = attach_congress(payloads, cong_sum)
-    sizes = write_payloads(args.out_dir, payloads, about, details, market, congress=cong_tx, splits=SPLITS)
+    n_season = seasonality.attach(payloads, season_fields)
+    if market is not None and season_bench:
+        market["season_bench"] = season_bench
+    sizes = write_payloads(args.out_dir, payloads, about, details, market, congress=cong_tx, splits=SPLITS,
+                           season=season_blocks)
     print(f"[전체분석] 회사 소개 {len(about)}종목 · 종목 상세 {len(details)}종목 · market.json {'있음' if market else '없음'} · "
-          f"국회의원 거래 칩 {n_cong}종목")
+          f"국회의원 거래 칩 {n_cong}종목 · 계절성 목록 칸 {n_season}종목")
     snap_dir = args.out_dir / "snapshot"
     snap_dir.mkdir(parents=True, exist_ok=True)
     for key, frames in snapshots.items():

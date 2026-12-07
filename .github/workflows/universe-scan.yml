@@ -116,12 +116,13 @@ jobs:
       # + 이미 읽은 국회의원 거래 신고 (congress_state.json.gz — 다음 밤엔 새 신고 PDF 만 받는다, data/congress_trades.py)
       # + 예측 모델 연간 재무 캐시 · 앞으로 기록 · 전날 결과 (value_fund.json.gz · value_log.json · value_model.json, web_export/value_model.py)
       # + 저자 블로그 감지 기준 (blog_watch.json — 일주일에 한 번 받은 사이트맵 · 커버리지 · 알린 소식, web_export/blog_watch.py)
+      # + 계절성 5년 전 월봉 캐시 (season.json.gz — 처음 몇 밤 조금씩 받아 쌓고 그 뒤엔 새 종목만, web_export/seasonality.py)
       - name: Restore previous universe snapshot
         run: |
           mkdir -p "$RUNNER_TEMP/prev"
           if git fetch -q --depth 1 origin universe-data 2>/dev/null; then
             for f in sp500_ranked.parquet nasdaq_ranked.parquet detail.json.gz congress_state.json.gz \
-                     value_fund.json.gz value_log.json; do
+                     value_fund.json.gz value_log.json season.json.gz; do
               git show "FETCH_HEAD:snapshot/$f" > "$RUNNER_TEMP/prev/$f" 2>/dev/null || rm -f "$RUNNER_TEMP/prev/$f"
             done
             for f in value_model.json blog_watch.json data_status.json; do
