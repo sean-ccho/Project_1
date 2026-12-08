@@ -1530,5 +1530,23 @@
     "defer_count": 0,
     "entry_rsi": 51.98110906163726,
     "actual_max_upside_pct": 0.1462
+  },
+  {
+    "ticker": "FCX",
+    "entry_date": "2026-11-24",
+    "exit_date": "2026-12-07",
+    "entry_price": 47.72999954223633,
+    "exit_price": 52.540000915527344,
+    "return_pct": 0.1008,
+    "holding_days": 13,
+    "highest_price": 54.060001373291016,
+    "strategy": "📉 바닥반등",
+    "star_rating": "★★★★★ (7.2)",
+    "ccs_score": 0.6684,
+    "sector": "Basic Materials",
+    "exit_reason": "시간익절(13일,+10.1%)",
+    "defer_count": 0,
+    "entry_rsi": 29.140429932173078,
+    "actual_max_upside_pct": 0.1326
   }
 ]

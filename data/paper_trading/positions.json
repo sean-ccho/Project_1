@@ -1,20 +1,5 @@
 [
   {
-    "ticker": "FCX",
-    "entry_price": 47.72999954223633,
-    "entry_date": "2026-11-24",
-    "strategy": "📉 바닥반등",
-    "star_rating": "★★★★★ (7.2)",
-    "ccs_score": 0.6684,
-    "sector": "Basic Materials",
-    "highest_price": 54.060001373291016,
-    "defer_count": 0,
-    "trailing_stop_override": null,
-    "last_defer_date": null,
-    "defer_debug": null,
-    "entry_rsi": 29.140429932173078
-  },
-  {
     "ticker": "MS",
     "entry_price": 170.8800048828125,
     "entry_date": "2026-11-27",
