@@ -46,22 +46,17 @@
       "equity": 4847.46,
       "cash": 29.57,
       "positions": 5
+    },
+    {
+      "date": "2026-12-08",
+      "equity": 4928.88,
+      "cash": 29.57,
+      "positions": 5
     }
   ],
   "last_run": {
-    "date": "2026-12-07",
-    "buys": [
-      {
-        "ticker": "QCOM",
-        "entry_date": "2026-12-07",
-        "entry_price": 159.87,
-        "shares": 9.0,
-        "spent": 1440.27,
-        "strategy": "📉 바닥반등",
-        "sector": "Technology",
-        "ccs_score": 0.5966
-      }
-    ],
+    "date": "2026-12-08",
+    "buys": [],
     "sells": [],
     "cancelled": [],
     "orders": [],
