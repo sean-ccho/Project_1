@@ -262,6 +262,12 @@
       "equity": 4648.46,
       "cash": -0.0,
       "positions": 1
+    },
+    {
+      "date": "2026-12-10",
+      "equity": 4512.17,
+      "cash": -0.0,
+      "positions": 1
     }
   ]
 }

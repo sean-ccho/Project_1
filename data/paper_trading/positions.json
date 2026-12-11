@@ -1,20 +1,5 @@
 [
   {
-    "ticker": "MS",
-    "entry_price": 170.8800048828125,
-    "entry_date": "2026-11-27",
-    "strategy": "📉 바닥반등",
-    "star_rating": "★★★★★ (6.2)",
-    "ccs_score": 0.5967,
-    "sector": "Financial Services",
-    "highest_price": 174.82000732421875,
-    "defer_count": 0,
-    "trailing_stop_override": null,
-    "last_defer_date": null,
-    "defer_debug": null,
-    "entry_rsi": 39.52998344132794
-  },
-  {
     "ticker": "AMGN",
     "entry_price": 466.5199890136719,
     "entry_date": "2026-11-30",
@@ -28,5 +13,20 @@
     "last_defer_date": null,
     "defer_debug": null,
     "entry_rsi": 57.687991444776905
+  },
+  {
+    "ticker": "LEU",
+    "entry_price": 74.25,
+    "entry_date": "2026-12-10",
+    "strategy": "📉 바닥반등",
+    "star_rating": "★★★★★ (6.0)",
+    "ccs_score": 0.4542,
+    "sector": "Energy",
+    "highest_price": 74.25,
+    "defer_count": 0,
+    "trailing_stop_override": null,
+    "last_defer_date": null,
+    "defer_debug": null,
+    "entry_rsi": 35.36082942704874
   }
 ]

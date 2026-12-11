@@ -1548,5 +1548,23 @@
     "defer_count": 0,
     "entry_rsi": 29.140429932173078,
     "actual_max_upside_pct": 0.1326
+  },
+  {
+    "ticker": "MS",
+    "entry_date": "2026-11-27",
+    "exit_date": "2026-12-10",
+    "entry_price": 170.8800048828125,
+    "exit_price": 162.3699951171875,
+    "return_pct": -0.0498,
+    "holding_days": 13,
+    "highest_price": 174.82000732421875,
+    "strategy": "📉 바닥반등",
+    "star_rating": "★★★★★ (6.2)",
+    "ccs_score": 0.5967,
+    "sector": "Financial Services",
+    "exit_reason": "트레일링(-7.1%)",
+    "defer_count": 0,
+    "entry_rsi": 39.52998344132794,
+    "actual_max_upside_pct": 0.0231
   }
 ]
