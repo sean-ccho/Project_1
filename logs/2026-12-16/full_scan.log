@@ -2,7 +2,7 @@
 [1단계] 전 종목 리스트 수집 및 기본 필터링
 ============================================================
 [ticker_fetcher] 나스닥 FTP 서버에서 종목 리스트 다운로드 중...
-[ticker_fetcher] 총 5874개 종목 로드 → 비표준 심볼 454개 제거 → 5420개 보통주
+[ticker_fetcher] 총 5873개 종목 로드 → 비표준 심볼 453개 제거 → 5420개 보통주
 [ticker_fetcher] 1단계 필터링 배치 1/109 (50개 종목)...
 [ticker_fetcher] 1단계 필터링 배치 2/109 (50개 종목)...
 [ticker_fetcher] 1단계 필터링 배치 3/109 (50개 종목)...
@@ -112,7 +112,7 @@
 [ticker_fetcher] 1단계 필터링 배치 107/109 (50개 종목)...
 [ticker_fetcher] 1단계 필터링 배치 108/109 (50개 종목)...
 [ticker_fetcher] 1단계 필터링 배치 109/109 (20개 종목)...
-[ticker_fetcher] 1단계 필터링 완료: 5420개 → 3755개 (가격 ≥ $1.0, 평균 거래량 ≥ 100,000)
+[ticker_fetcher] 1단계 필터링 완료: 5420개 → 3761개 (가격 ≥ $1.0, 평균 거래량 ≥ 100,000)
 
 ============================================================
 [2단계] 바닥 탈출 / 강세 돌파 후보 선별
@@ -192,81 +192,63 @@
 [2단계] 배치 73/76 (50개 종목 분석 중)...
 [2단계] 배치 74/76 (50개 종목 분석 중)...
 [2단계] 배치 75/76 (50개 종목 분석 중)...
-[2단계] 배치 76/76 (5개 종목 분석 중)...
-[2단계] 필터링 완료: 3755개 → 1003개 후보 선별
+[2단계] 배치 76/76 (11개 종목 분석 중)...
+[2단계] 필터링 완료: 3761개 → 980개 후보 선별
 
 ============================================================
-[3단계] 1003개 후보 종목 정밀 분석
+[3단계] 980개 후보 종목 정밀 분석
 ============================================================
-[OHLCV] 배치 다운로드 1/21 (50개 종목, period=5y)...
-[OHLCV] 배치 다운로드 2/21 (50개 종목, period=5y)...
-[OHLCV] 배치 다운로드 3/21 (50개 종목, period=5y)...
-[OHLCV] 배치 다운로드 4/21 (50개 종목, period=5y)...
-[OHLCV] 배치 다운로드 5/21 (50개 종목, period=5y)...
-[OHLCV] 배치 다운로드 6/21 (50개 종목, period=5y)...
-[OHLCV] 배치 다운로드 7/21 (50개 종목, period=5y)...
-[OHLCV] 배치 다운로드 8/21 (50개 종목, period=5y)...
-[OHLCV] 배치 다운로드 9/21 (50개 종목, period=5y)...
-[OHLCV] 배치 다운로드 10/21 (50개 종목, period=5y)...
-[OHLCV] 배치 다운로드 11/21 (50개 종목, period=5y)...
-[OHLCV] 배치 다운로드 12/21 (50개 종목, period=5y)...
-[OHLCV] 배치 다운로드 13/21 (50개 종목, period=5y)...
-[OHLCV] 배치 다운로드 14/21 (50개 종목, period=5y)...
-[OHLCV] 배치 다운로드 15/21 (50개 종목, period=5y)...
-[OHLCV] 배치 다운로드 16/21 (50개 종목, period=5y)...
-[OHLCV] 배치 다운로드 17/21 (50개 종목, period=5y)...
-[OHLCV] 배치 다운로드 18/21 (50개 종목, period=5y)...
-[OHLCV] 배치 다운로드 19/21 (50개 종목, period=5y)...
-[OHLCV] 배치 다운로드 20/21 (50개 종목, period=5y)...
-[OHLCV] 배치 다운로드 21/21 (3개 종목, period=5y)...
-[분할 보정] 4건 — Yahoo 가 아직 반영 안 한 분할을 그 전 가격에 반영: EMBJ 4:1 (11-17 -76% → -4%), NCT 1:8 (11-17 +1194% → +62%), PPCB 1:2 (01-29 +6249900% → +3124900%), YMT 1:10 (11-16 +933% → +3%)
-[DataValidator] 데이터 품질 경고 219건 — 정보용, 데이터는 그대로 씀
-  최근 1년 하루 ±50% 넘는 변동 (대부분 실제 급등락, 스플릿/데이터 오류 가능) — 206종목: AAOI +57%(2026-02-27), ADCT -57%(2026-06-04), AEHL +178%(2026-11-05), AGPU +120%(2026-04-01), AIIO +116%(2026-05-14), AIXI +634%(2026-01-02), AKAN +214%(2026-04-22), ALGS +52%(2026-11-25), ALMS +95%(2026-01-06), ALTO +55%(2026-03-05), AMIX +434%(2026-08-04), ANNA +87%(2026-03-20), ANPA +259%(2026-01-09), APUS +115%(2026-09-24), ARAI +86%(2026-04-14), ARAY +55%(2026-12-01), ASPI +52%(2026-12-02), ATER +69%(2026-04-28), ATOM +64%(2026-02-13), ATPC +113%(2026-05-28), AUUD -64%(2026-04-24), BAND +52%(2026-04-30), BCTX -55%(2026-01-14), BDRX +97%(2026-09-11), BDSX -57%(2026-11-06), BFRG +107%(2026-03-30), BGDE +51%(2026-04-06), BIAF +98%(2026-03-13), BIOA -64%(2026-07-31), BIYA +116%(2026-07-27), BKYI +86%(2026-09-29), BLZE +64%(2026-05-05), BNAI +277%(2026-01-26), BNC +50%(2026-09-08), BRAI +79%(2026-02-25), BWEN +117%(2026-05-12), BYAH +150%(2026-06-08), CABO +169%(2026-12-11), CADL -60%(2026-11-30), CAPR -75%(2026-11-23), CCTG +272%(2026-06-09), CDLR -71%(2026-11-05), CDNL -62%(2026-11-12), CENN -85%(2026-11-03), CGTL +151%(2026-05-28), CHGA +115%(2026-02-26), CHRN +94%(2025-12-30), CHSN +241%(2026-11-03), CLRO +166%(2026-08-06), CMTG +67%(2026-11-04), CNEY +596%(2026-12-10), CPSH +85%(2026-05-26), CRE +165%(2026-08-26), CRIS +56%(2026-11-04), CRVO +82%(2026-06-16), CRVS +166%(2026-01-20), CUE +106%(2026-05-01), CYAB +56%(2026-11-16), DDC +95%(2026-11-30), DKI +5422%(2026-01-02), DRUG -52%(2026-11-02), EDSA +91%(2026-03-03), EHGO +126%(2026-06-22), ELAB +134%(2026-04-01), ELRY +78%(2026-12-07), ENGN -81%(2026-05-07), EPRX -59%(2026-12-07), ESYN +217%(2026-12-14), EVMN +71%(2026-02-10), EZGO +329%(2026-12-02), FCUV +517%(2026-07-31), FFTT +310%(2026-09-25), FISN +53%(2026-11-09), FRMM +81%(2026-04-17), FTH +188%(2026-02-18), GDHG +92%(2026-11-16), GLAS +100%(2026-12-01), GLND +140%(2026-09-21), GLXG +113%(2026-06-11), GNLN +137%(2026-12-11), GOGO +72%(2026-11-06), GOSS -80%(2026-02-23), GOVX +80%(2026-05-18), GRML +231%(2026-09-21), GTBP +2502%(2026-01-02), HCAI +142%(2026-04-07), HQ +63%(2026-06-15), HURA +60%(2026-02-10), HXHX +274%(2025-12-22), INHD +3661%(2026-06-08), INLF +286%(2026-01-30), INOD +86%(2026-05-08), IRLA +306%(2026-02-10), IZM +408%(2026-01-02), JAGX +1191%(2026-09-22), JDZG +125%(2026-02-13), JLHL +318%(2026-07-09), JZ +326%(2026-06-01), KOD +178%(2026-09-28), KXIN -88%(2026-01-30), KYNB +59%(2026-12-15), LABT +184%(2026-11-05), LBGJ -91%(2026-07-20), LICN -86%(2026-11-10), LIDR +91%(2026-12-16), LNZA +53%(2026-04-07), LONA +63%(2025-12-18), LOVE -50%(2026-12-10), LRMR +61%(2026-02-25), MBX +64%(2026-12-09), MEDS +275%(2026-09-16), MEI -57%(2026-12-10), MFP -68%(2026-06-29), MGN +176%(2026-09-09), MNTN -55%(2026-11-05), MNTS +110%(2026-05-26), MOBX +533%(2026-03-03), MOVE +140%(2026-01-23), MPLT -73%(2026-07-27), MPU +68%(2026-11-19), MSAI +79%(2026-12-14), MXL +76%(2026-04-24), MYND +118%(2026-12-08), NCT -90%(2026-09-03), NFE +4768%(2026-01-02), NKTR +51%(2026-02-10), NWGL +142%(2026-12-15), NXL +76%(2026-10-01), OCC +54%(2026-06-08), OFAL +91%(2026-08-12), OIO -58%(2026-04-24), ONCO -61%(2026-05-19), OSS +57%(2026-05-06), PARA -88%(2026-11-04), PASW -68%(2026-01-09), PAVS -71%(2026-03-16), PMN -70%(2026-10-30), POAS +234%(2026-11-12), POM +353%(2026-10-21), PPCB +108%(2026-08-27), PRFX +119%(2026-05-29), PRIM -50%(2026-05-06), PSQL +95%(2026-08-28), QMCO +65%(2026-08-11), QNTM +53%(2026-03-24), QTTB +91%(2026-07-13), QURE +78%(2026-06-17), QXL +109%(2026-12-03), RAYA +108%(2026-04-10), RBNE +92%(2026-03-24), RCT +77%(2026-04-13), RILY +54%(2025-12-16), RLMD +61%(2026-03-09), RXT +227%(2026-02-18), SAIQ +261%(2026-10-05), SCAG +195%(2026-06-05), SCNI +62%(2026-04-24), SDOT +247%(2026-06-26), SEAT +63%(2026-11-19), SION -91%(2026-08-10), SKIL +52%(2026-12-16), SKYA +90%(2026-11-18), SLXN +97%(2026-05-20), SMX +106%(2026-11-10), SPWH +93%(2026-12-15), STAK +602%(2026-07-24), STFS +97%(2026-05-06), STI +351%(2026-06-04), STRL +52%(2026-05-05), SVCO +52%(2026-03-13), SWMR +77%(2026-03-18), SXTP +152%(2026-01-22), TDIC +877%(2026-05-13), TDUP -50%(2026-08-06), TENX -90%(2026-08-10), TPET +167%(2026-03-02), TRDA -57%(2026-05-07), TRT +67%(2026-04-23), TSGB -67%(2026-10-13), TWG +147%(2026-12-02), UCAR +332%(2026-04-08), UMAC +57%(2026-05-28), USDE +85%(2026-08-21), VATE +63%(2026-08-07), VEEA +149%(2026-09-15), VERU +88%(2026-06-04), VGAS +209%(2026-12-02), VIVS +142%(2026-11-19), VLN +59%(2026-01-09), VRRM -71%(2026-05-27), VRXA -56%(2026-06-16), VWAV -73%(2026-11-20), WYY -51%(2026-09-25), XHG +348%(2026-08-13), XHLD +253%(2026-08-06), XLAB +118%(2026-11-12), XNDU +70%(2026-04-15), XPON +80%(2026-08-24), XRPN +68%(2026-10-02), XTLB +57%(2026-01-13), YAAS +150%(2026-04-27), YMAT +203%(2026-05-26), ZCMD +192%(2026-07-22), ZNTL +60%(2026-04-09), ZONE -55%(2026-08-11), ZSQR +80%(2026-12-11)
-  최근 1년 거래량 0 이 5일 이상 연속 (상장폐지/거래정지 가능) — 13종목: APUS 21일, AUC 5일, DDC 8일, ELRY 5일, GVAI 7일, INHD 36일, JDZG 38일, NANO 5일, NVA 10일, NWCL 7일, SAIQ 5일, ZCMD 13일, ZONE 9일
-[[NASDAQ/NYSE 분석]] 2026-12-16 일봉은 장중 데이터 → 페이퍼 트레이딩 대상 아님
+[OHLCV] 배치 다운로드 1/20 (50개 종목, period=5y)...
+[OHLCV] 배치 다운로드 2/20 (50개 종목, period=5y)...
+[OHLCV] 배치 다운로드 3/20 (50개 종목, period=5y)...
+[OHLCV] 배치 다운로드 4/20 (50개 종목, period=5y)...
+[OHLCV] 배치 다운로드 5/20 (50개 종목, period=5y)...
+[OHLCV] 배치 다운로드 6/20 (50개 종목, period=5y)...
+[OHLCV] 배치 다운로드 7/20 (50개 종목, period=5y)...
+[OHLCV] 배치 다운로드 8/20 (50개 종목, period=5y)...
+[OHLCV] 배치 다운로드 9/20 (50개 종목, period=5y)...
+[OHLCV] 배치 다운로드 10/20 (50개 종목, period=5y)...
+[OHLCV] 배치 다운로드 11/20 (50개 종목, period=5y)...
+[OHLCV] 배치 다운로드 12/20 (50개 종목, period=5y)...
+[OHLCV] 배치 다운로드 13/20 (50개 종목, period=5y)...
+[OHLCV] 배치 다운로드 14/20 (50개 종목, period=5y)...
+[OHLCV] 배치 다운로드 15/20 (50개 종목, period=5y)...
+[OHLCV] 배치 다운로드 16/20 (50개 종목, period=5y)...
+[OHLCV] 배치 다운로드 17/20 (50개 종목, period=5y)...
+[OHLCV] 배치 다운로드 18/20 (50개 종목, period=5y)...
+[OHLCV] 배치 다운로드 19/20 (50개 종목, period=5y)...
+[OHLCV] 배치 다운로드 20/20 (30개 종목, period=5y)...
+[분할 보정] 3건 — Yahoo 가 아직 반영 안 한 분할을 그 전 가격에 반영: EMBJ 4:1 (11-17 -76% → -4%), NCT 1:8 (11-17 +1194% → +62%), PPCB 1:2 (01-29 +6249900% → +3124900%)
+[DataValidator] 데이터 품질 경고 217건 — 정보용, 데이터는 그대로 씀
+  최근 1년 하루 ±50% 넘는 변동 (대부분 실제 급등락, 스플릿/데이터 오류 가능) — 206종목: AAOI +57%(2026-02-27), ADCT -57%(2026-06-04), AEHL +178%(2026-11-05), AGPU +120%(2026-04-01), AIIO +116%(2026-05-14), AIXI +634%(2026-01-02), AKAN +214%(2026-04-22), ALGS +52%(2026-11-25), ALMS +95%(2026-01-06), ALTO +55%(2026-03-05), AMIX +434%(2026-08-04), ANNA +87%(2026-03-20), ANPA +259%(2026-01-09), APUS +115%(2026-09-24), ARAI +86%(2026-04-14), ARAY +55%(2026-12-01), ASPI +52%(2026-12-02), ATER +69%(2026-04-28), ATOM +64%(2026-02-13), ATPC +113%(2026-05-28), AUUD -64%(2026-04-24), BAND +52%(2026-04-30), BCTX -55%(2026-01-14), BDRX +97%(2026-09-11), BDSX -57%(2026-11-06), BFRG +107%(2026-03-30), BGDE +51%(2026-04-06), BIAF +98%(2026-03-13), BIOA -64%(2026-07-31), BIYA +116%(2026-07-27), BKYI +86%(2026-09-29), BLZE +64%(2026-05-05), BNAI +277%(2026-01-26), BNC +50%(2026-09-08), BRAI +79%(2026-02-25), BWEN +117%(2026-05-12), BYAH +150%(2026-06-08), CABO +169%(2026-12-11), CADL -60%(2026-11-30), CAPR -75%(2026-11-23), CCTG +272%(2026-06-09), CDLR -71%(2026-11-05), CDNL -62%(2026-11-12), CENN -85%(2026-11-03), CGTL +151%(2026-05-28), CHGA +115%(2026-02-26), CHRN +94%(2025-12-30), CHSN +241%(2026-11-03), CIIT +81%(2026-06-23), CLRO +166%(2026-08-06), CMTG +67%(2026-11-04), CNEY +596%(2026-12-10), CPSH +85%(2026-05-26), CRE +165%(2026-08-26), CRIS +56%(2026-11-04), CRVO +82%(2026-06-16), CRVS +166%(2026-01-20), CUE +106%(2026-05-01), CYAB +56%(2026-11-16), DKI +5422%(2026-01-02), DRUG -52%(2026-11-02), EDHL +71%(2026-06-11), EDSA +91%(2026-03-03), EHGO +126%(2026-06-22), ELRY +78%(2026-12-07), ENGN -81%(2026-05-07), EPRX -59%(2026-12-07), ESYN +217%(2026-12-14), EVMN +71%(2026-02-10), EZGO +329%(2026-12-02), FCUV +517%(2026-07-31), FFTT +310%(2026-09-25), FISN +53%(2026-11-09), FRMM +81%(2026-04-17), FTH +188%(2026-02-18), GDHG +92%(2026-11-16), GLAS +100%(2026-12-01), GLND +140%(2026-09-21), GLXG +113%(2026-06-11), GNLN +137%(2026-12-11), GOGO +72%(2026-11-06), GOSS -80%(2026-02-23), GOVX +80%(2026-05-18), GRML +231%(2026-09-21), GTBP +2502%(2026-01-02), HCAI +142%(2026-04-07), HQ +63%(2026-06-15), HURA +60%(2026-02-10), INHD +3661%(2026-06-08), INLF +286%(2026-01-30), INOD +86%(2026-05-08), IRLA +306%(2026-02-10), IZM +408%(2026-01-02), JAGX +1191%(2026-09-22), JDZG +125%(2026-02-13), JLHL +318%(2026-07-09), JZ +326%(2026-06-01), KOD +178%(2026-09-28), KXIN -88%(2026-01-30), KYNB +59%(2026-12-15), LABT +184%(2026-11-05), LBGJ -91%(2026-07-20), LICN -86%(2026-11-10), LIDR +83%(2026-12-16), LNZA +53%(2026-04-07), LONA +63%(2025-12-18), LOVE -50%(2026-12-10), LRMR +61%(2026-02-25), MBX +64%(2026-12-09), MEDS +275%(2026-09-16), MEI -57%(2026-12-10), MFP -68%(2026-06-29), MGN +176%(2026-09-09), MNTN -55%(2026-11-05), MNTS +110%(2026-05-26), MOBX +533%(2026-03-03), MOVE +140%(2026-01-23), MPLT -73%(2026-07-27), MPU +68%(2026-11-19), MSAI +79%(2026-12-14), MXL +76%(2026-04-24), MYND +118%(2026-12-08), NCT -90%(2026-09-03), NFE +4768%(2026-01-02), NKTR +51%(2026-02-10), NWGL +142%(2026-12-15), NXL +76%(2026-10-01), OCC +54%(2026-06-08), OFAL +91%(2026-08-12), OIO -58%(2026-04-24), ONCO -61%(2026-05-19), OSS +57%(2026-05-06), PARA -88%(2026-11-04), PAVS -71%(2026-03-16), PMN -70%(2026-10-30), POAS +234%(2026-11-12), POM +353%(2026-10-21), PPCB +108%(2026-08-27), PRFX +119%(2026-05-29), PRIM -50%(2026-05-06), PSQL +95%(2026-08-28), QMCO +65%(2026-08-11), QNTM +53%(2026-03-24), QTTB +91%(2026-07-13), QURE +78%(2026-06-17), QXL +109%(2026-12-03), RAYA +108%(2026-04-10), RBNE +92%(2026-03-24), RCT +77%(2026-04-13), RILY +54%(2025-12-16), RLMD +61%(2026-03-09), RXT +227%(2026-02-18), SAIQ +261%(2026-10-05), SCAG +195%(2026-06-05), SCNI +62%(2026-04-24), SDOT +247%(2026-06-26), SEAT +63%(2026-11-19), SION -91%(2026-08-10), SKIL +105%(2026-12-16), SKYA +90%(2026-11-18), SLTE -51%(2026-06-02), SLXN +97%(2026-05-20), SMX +106%(2026-11-10), SPWH +93%(2026-12-15), STAK +602%(2026-07-24), STFS +97%(2026-05-06), STI +351%(2026-06-04), STRL +52%(2026-05-05), SVCO +52%(2026-03-13), SWMR +77%(2026-03-18), SXTP +152%(2026-01-22), TDIC +877%(2026-05-13), TDUP -50%(2026-08-06), TENX -90%(2026-08-10), TPET +167%(2026-03-02), TRDA -57%(2026-05-07), TRT +67%(2026-04-23), TSGB -67%(2026-10-13), TWG +147%(2026-12-02), UCAR +332%(2026-04-08), UMAC +57%(2026-05-28), USDE +85%(2026-08-21), VATE +63%(2026-08-07), VEEA +149%(2026-09-15), VERU +88%(2026-06-04), VGAS +209%(2026-12-02), VIVS +142%(2026-11-19), VLN +59%(2026-01-09), VRRM -71%(2026-05-27), VRXA -56%(2026-06-16), VWAV -73%(2026-11-20), WYY -51%(2026-09-25), XHG +348%(2026-08-13), XHLD +253%(2026-08-06), XLAB +118%(2026-11-12), XNDU +70%(2026-04-15), XPON +80%(2026-08-24), XRPN +68%(2026-10-02), XTLB +57%(2026-01-13), YAAS +150%(2026-04-27), YMAT +203%(2026-05-26), YSXT +530%(2026-12-10), ZCMD +192%(2026-07-22), ZNTL +60%(2026-04-09), ZONE -55%(2026-08-11), ZSQR +80%(2026-12-11)
+  최근 1년 거래량 0 이 5일 이상 연속 (상장폐지/거래정지 가능) — 11종목: APUS 21일, AUC 5일, ELRY 5일, INHD 36일, JDZG 38일, NANO 5일, NVA 10일, NWCL 7일, SAIQ 5일, ZCMD 13일, ZONE 9일
 [차트 가격] [분할 보정] 1건 — Yahoo 가 아직 반영 안 한 분할을 그 전 가격에 반영: EMBJ 4:1 (11-17 -76% → -4%)
 [차트 가격] [분할 보정] 1건 — Yahoo 가 아직 반영 안 한 분할을 그 전 가격에 반영: NCT 1:8 (11-17 +1194% → +62%)
 [차트 가격] [분할 보정] 1건 — Yahoo 가 아직 반영 안 한 분할을 그 전 가격에 반영: PPCB 1:2 (01-29 +6249900% → +3124900%)
-[차트 가격] [분할 보정] 1건 — Yahoo 가 아직 반영 안 한 분할을 그 전 가격에 반영: YMT 1:10 (11-16 +933% → +3%)
-[차트 가격] 분할만 반영 · 상장 이후 전체: 1003종목 받음 · 못 받음 0개
-[[NASDAQ/NYSE 분석]] ⚠️ 종목 정보 막힘 (Yahoo 요청 제한 추정) — 1003/1003개 남음, 60초 쉬고 확인
+[차트 가격] 분할만 반영 · 상장 이후 전체: 980종목 받음 · 못 받음 0개
+[[NASDAQ/NYSE 분석]] ⚠️ 종목 정보 막힘 (Yahoo 요청 제한 추정) — 980/980개 남음, 60초 쉬고 확인
 [[NASDAQ/NYSE 분석]] 아직 막혀 있음
-[[NASDAQ/NYSE 분석]] ⚠️ 종목 정보 막힘 (Yahoo 요청 제한 추정) — 1003/1003개 남음, 120초 쉬고 확인
-[[NASDAQ/NYSE 분석]] 풀림 — 남은 1003개 이어서 받기
-[[NASDAQ/NYSE 분석]] 다시 받기 완료: 1003/1003개 받음
-[[NASDAQ/NYSE 분석]] 강한 섹터: {'Industrials', 'Health Care', 'Utilities', 'Real Estate', 'Consumer Staples', 'Consumer Discretionary', 'Materials', 'Communication Services'}
-[OHLCV] 배치 다운로드 1/6 (50개 종목, period=2y)...
-[OHLCV] 배치 다운로드 2/6 (50개 종목, period=2y)...
-[OHLCV] 배치 다운로드 3/6 (50개 종목, period=2y)...
-[OHLCV] 배치 다운로드 4/6 (50개 종목, period=2y)...
-[OHLCV] 배치 다운로드 5/6 (50개 종목, period=2y)...
-[OHLCV] 배치 다운로드 6/6 (1개 종목, period=2y)...
+[[NASDAQ/NYSE 분석]] ⚠️ 종목 정보 막힘 (Yahoo 요청 제한 추정) — 980/980개 남음, 120초 쉬고 확인
+[[NASDAQ/NYSE 분석]] 풀림 — 남은 980개 이어서 받기
+[[NASDAQ/NYSE 분석]] 다시 받기 완료: 980/980개 받음
+[[NASDAQ/NYSE 분석]] 강한 섹터: {'Information Technology', 'Consumer Discretionary', 'Real Estate', 'Consumer Staples', 'Utilities', 'Health Care', 'Industrials', 'Communication Services'}
+[OHLCV] 배치 다운로드 1/5 (50개 종목, period=2y)...
+[OHLCV] 배치 다운로드 2/5 (50개 종목, period=2y)...
+[OHLCV] 배치 다운로드 3/5 (50개 종목, period=2y)...
+[OHLCV] 배치 다운로드 4/5 (50개 종목, period=2y)...
+[OHLCV] 배치 다운로드 5/5 (45개 종목, period=2y)...
 [분할 보정] 1건 — Yahoo 가 아직 반영 안 한 분할을 그 전 가격에 반영: EMBJ 4:1 (11-17 -76% → -4%)
-[DataValidator] 데이터 품질 경고 9건 — 정보용, 데이터는 그대로 씀
-  최근 1년 하루 ±50% 넘는 변동 (대부분 실제 급등락, 스플릿/데이터 오류 가능) — 9종목: AAOI +57%(2026-02-27), AKAN +214%(2026-04-22), BNAI +277%(2026-01-26), CNEY +596%(2026-12-10), KOD +178%(2026-09-28), MBX +64%(2026-12-09), MXL +76%(2026-04-24), PRIM -50%(2026-05-06), STRL +52%(2026-05-05)
-[[NASDAQ/NYSE 분석]] Extreme model 'label_low' ROC 0.58, AP 0.51
-[[NASDAQ/NYSE 분석]] Extreme model 'label_high' ROC 0.56, AP 0.58
-[[NASDAQ/NYSE 분석]] Google Sheets 업데이트 완료 (251개 종목)
+[DataValidator] 데이터 품질 경고 10건 — 정보용, 데이터는 그대로 씀
+  최근 1년 하루 ±50% 넘는 변동 (대부분 실제 급등락, 스플릿/데이터 오류 가능) — 10종목: AAOI +57%(2026-02-27), AKAN +214%(2026-04-22), BNAI +277%(2026-01-26), CNEY +596%(2026-12-10), KOD +178%(2026-09-28), MBX +64%(2026-12-09), MFP -68%(2026-06-29), MXL +76%(2026-04-24), PRIM -50%(2026-05-06), STRL +52%(2026-05-05)
+[[NASDAQ/NYSE 분석]] Extreme model 'label_low' ROC 0.60, AP 0.52
+[[NASDAQ/NYSE 분석]] Extreme model 'label_high' ROC 0.57, AP 0.57
+[[NASDAQ/NYSE 분석]] Google Sheets 업데이트 완료 (245개 종목)
 
 ============================================================
 [[NASDAQ/NYSE 차트분석]] 이메일 대상 종목 차트 분석 시작
 ============================================================
-[[NASDAQ/NYSE 차트분석]] 차트분석 대상 52개 종목: ['LIND', 'VRDN', 'KOD', 'LSCC', 'XERS', 'HIMS', 'PATH', 'PLNT', 'CNEY', 'CSGP', 'GDS', 'BIIB', 'UAA', 'KLAR', 'UMC', 'CAMT', 'BMNR', 'ACMR', 'AMBA', 'CAR', 'RH', 'LFTO', 'ZIM', 'BIRK', 'AUR', 'EMBJ', 'JOBY', 'BNAI', 'UPBD', 'ALKS', 'BHF', 'RLAY', 'TTD', 'CRDO', 'ORKA', 'FLO', 'BLBD', 'CAI', 'SMCI', 'UPST', 'TKO', 'DAN', 'BIDU', 'CRTO', 'BBIO', 'IOVA', 'IONS', 'NIO', 'BFAM', 'ASST', 'MBX', 'GT']
+[[NASDAQ/NYSE 차트분석]] 차트분석 대상 85개 종목: ['CLSK', 'APTV', 'AA', 'ERO', 'AG', 'VRDN', 'BULL', 'UPBD', 'HIMS', 'GIL', 'ORKA', 'CRTO', 'UEC', 'GT', 'KLAR', 'PLAB', 'ONDS', 'IOVA', 'BKV', 'UPST', 'FIG', 'BLBD', 'ATEN', 'RLAY', 'RH', 'BBIO', 'LIND', 'NIO', 'XERS', 'IREN', 'AXGN', 'CRDO', 'UMC', 'CAR', 'BFAM', 'AI', 'PEGA', 'CENX', 'FSLR', 'LRCX', 'CDNA', 'CAMT', 'PLNT', 'CNEY', 'PATH', 'DY', 'BSX', 'SEDG', 'NOW', 'APLD', 'BNAI', 'CAI', 'INSP', 'MBX', 'LFTO', 'AMBA', 'KOD', 'ALKS', 'FIS', 'GDS', 'LSCC', 'ZIM', 'BVN', 'FLO', 'AUR', 'CLMT', 'UAA', 'CRCL', 'TKO', 'GLXY', 'SMCI', 'BIDU', 'EMBJ', 'WLK', 'LUNR', 'ASST', 'ALB', 'PANW', 'BMNR', 'ACMR', 'BABA', 'JOBY', 'BHF', 'CSGP', 'HUBS']
 [[NASDAQ/NYSE 차트분석]] TradingView 차트 캡처 시작...
-[TradingView] CRTO 브라우저 세션 시작...
-[TradingView] 1H 캡처 완료 (60)
-[TradingView] 4H 캡처 완료 (240)
-[TradingView] Daily 캡처 완료 (D)
-[TradingView] Weekly 캡처 완료 (W)
-[TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] CRTO 차트 5개 처리 완료
-[TradingView] BBIO 브라우저 세션 시작...
-[TradingView] 1H 캡처 완료 (60)
-[TradingView] 4H 캡처 완료 (240)
-[TradingView] Daily 캡처 완료 (D)
-[TradingView] Weekly 캡처 완료 (W)
-[TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] BBIO 차트 5개 처리 완료
 [TradingView] TKO 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
@@ -274,34 +256,20 @@
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
 [[NASDAQ/NYSE 차트분석]] TKO 차트 5개 처리 완료
-[TradingView] LIND 브라우저 세션 시작...
+[TradingView] CDNA 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
 [TradingView] Daily 캡처 완료 (D)
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] LIND 차트 5개 처리 완료
-[TradingView] ALKS 브라우저 세션 시작...
+[[NASDAQ/NYSE 차트분석]] CDNA 차트 5개 처리 완료
+[TradingView] CRTO 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
 [TradingView] Daily 캡처 완료 (D)
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] ALKS 차트 5개 처리 완료
-[TradingView] ORKA 브라우저 세션 시작...
-[TradingView] 1H 캡처 완료 (60)
-[TradingView] 4H 캡처 완료 (240)
-[TradingView] Daily 캡처 완료 (D)
-[TradingView] Weekly 캡처 완료 (W)
-[TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] ORKA 차트 5개 처리 완료
-[TradingView] LFTO 브라우저 세션 시작...
-[TradingView] 1H 캡처 완료 (60)
-[TradingView] 4H 캡처 완료 (240)
-[TradingView] Daily 캡처 완료 (D)
-[TradingView] Weekly 캡처 완료 (W)
-[TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] LFTO 차트 5개 처리 완료
+[[NASDAQ/NYSE 차트분석]] CRTO 차트 5개 처리 완료
 [TradingView] KOD 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
@@ -309,20 +277,13 @@
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
 [[NASDAQ/NYSE 차트분석]] KOD 차트 5개 처리 완료
-[TradingView] EMBJ 브라우저 세션 시작...
+[TradingView] BBIO 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
 [TradingView] Daily 캡처 완료 (D)
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] EMBJ 차트 5개 처리 완료
-[TradingView] UPBD 브라우저 세션 시작...
-[TradingView] 1H 캡처 완료 (60)
-[TradingView] 4H 캡처 완료 (240)
-[TradingView] Daily 캡처 완료 (D)
-[TradingView] Weekly 캡처 완료 (W)
-[TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] UPBD 차트 5개 처리 완료
+[[NASDAQ/NYSE 차트분석]] BBIO 차트 5개 처리 완료
 [TradingView] LSCC 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
@@ -330,13 +291,41 @@
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
 [[NASDAQ/NYSE 차트분석]] LSCC 차트 5개 처리 완료
-[TradingView] MBX 브라우저 세션 시작...
+[TradingView] AXGN 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
 [TradingView] Daily 캡처 완료 (D)
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] MBX 차트 5개 처리 완료
+[[NASDAQ/NYSE 차트분석]] AXGN 차트 5개 처리 완료
+[TradingView] ATEN 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] ATEN 차트 5개 처리 완료
+[TradingView] LIND 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] LIND 차트 5개 처리 완료
+[TradingView] PANW 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] PANW 차트 5개 처리 완료
+[TradingView] ALKS 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] ALKS 차트 5개 처리 완료
 [TradingView] VRDN 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
@@ -344,6 +333,62 @@
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
 [[NASDAQ/NYSE 차트분석]] VRDN 차트 5개 처리 완료
+[TradingView] ORKA 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] ORKA 차트 5개 처리 완료
+[TradingView] UPBD 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] UPBD 차트 5개 처리 완료
+[TradingView] BNAI 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] BNAI 차트 5개 처리 완료
+[TradingView] EMBJ 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] EMBJ 차트 5개 처리 완료
+[TradingView] CAR 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] CAR 차트 5개 처리 완료
+[TradingView] RLAY 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] RLAY 차트 5개 처리 완료
+[TradingView] LFTO 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] LFTO 차트 5개 처리 완료
+[TradingView] MBX 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] MBX 차트 5개 처리 완료
 [TradingView] ZIM 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
@@ -351,13 +396,6 @@
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
 [[NASDAQ/NYSE 차트분석]] ZIM 차트 5개 처리 완료
-[TradingView] BIIB 브라우저 세션 시작...
-[TradingView] 1H 캡처 완료 (60)
-[TradingView] 4H 캡처 완료 (240)
-[TradingView] Daily 캡처 완료 (D)
-[TradingView] Weekly 캡처 완료 (W)
-[TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] BIIB 차트 5개 처리 완료
 [TradingView] XERS 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
@@ -372,13 +410,6 @@
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
 [[NASDAQ/NYSE 차트분석]] IOVA 차트 5개 처리 완료
-[TradingView] CAR 브라우저 세션 시작...
-[TradingView] 1H 캡처 완료 (60)
-[TradingView] 4H 캡처 완료 (240)
-[TradingView] Daily 캡처 완료 (D)
-[TradingView] Weekly 캡처 완료 (W)
-[TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] CAR 차트 5개 처리 완료
 [TradingView] PLNT 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
@@ -386,13 +417,6 @@
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
 [[NASDAQ/NYSE 차트분석]] PLNT 차트 5개 처리 완료
-[TradingView] BNAI 브라우저 세션 시작...
-[TradingView] 1H 캡처 완료 (60)
-[TradingView] 4H 캡처 완료 (240)
-[TradingView] Daily 캡처 완료 (D)
-[TradingView] Weekly 캡처 완료 (W)
-[TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] BNAI 차트 5개 처리 완료
 [TradingView] CNEY 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
@@ -407,13 +431,13 @@
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
 [[NASDAQ/NYSE 차트분석]] CSGP 차트 5개 처리 완료
-[TradingView] RLAY 브라우저 세션 시작...
+[TradingView] BSX 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
 [TradingView] Daily 캡처 완료 (D)
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] RLAY 차트 5개 처리 완료
+[[NASDAQ/NYSE 차트분석]] BSX 차트 5개 처리 완료
 [TradingView] KLAR 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
@@ -421,13 +445,13 @@
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
 [[NASDAQ/NYSE 차트분석]] KLAR 차트 5개 처리 완료
-[TradingView] BLBD 브라우저 세션 시작...
+[TradingView] ALB 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
 [TradingView] Daily 캡처 완료 (D)
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] BLBD 차트 5개 처리 완료
+[[NASDAQ/NYSE 차트분석]] ALB 차트 5개 처리 완료
 [TradingView] UPST 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
@@ -435,48 +459,27 @@
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
 [[NASDAQ/NYSE 차트분석]] UPST 차트 5개 처리 완료
-[TradingView] PATH 브라우저 세션 시작...
+[TradingView] BABA 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
 [TradingView] Daily 캡처 완료 (D)
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] PATH 차트 5개 처리 완료
-[TradingView] AUR 브라우저 세션 시작...
+[[NASDAQ/NYSE 차트분석]] BABA 차트 5개 처리 완료
+[TradingView] INSP 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
 [TradingView] Daily 캡처 완료 (D)
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] AUR 차트 5개 처리 완료
-[TradingView] TTD 브라우저 세션 시작...
+[[NASDAQ/NYSE 차트분석]] INSP 차트 5개 처리 완료
+[TradingView] BLBD 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
 [TradingView] Daily 캡처 완료 (D)
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] TTD 차트 5개 처리 완료
-[TradingView] BIRK 브라우저 세션 시작...
-[TradingView] 1H 캡처 완료 (60)
-[TradingView] 4H 캡처 완료 (240)
-[TradingView] Daily 캡처 완료 (D)
-[TradingView] Weekly 캡처 완료 (W)
-[TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] BIRK 차트 5개 처리 완료
-[TradingView] CAI 브라우저 세션 시작...
-[TradingView] 1H 캡처 완료 (60)
-[TradingView] 4H 캡처 완료 (240)
-[TradingView] Daily 캡처 완료 (D)
-[TradingView] Weekly 캡처 완료 (W)
-[TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] CAI 차트 5개 처리 완료
-[TradingView] HIMS 브라우저 세션 시작...
-[TradingView] 1H 캡처 완료 (60)
-[TradingView] 4H 캡처 완료 (240)
-[TradingView] Daily 캡처 완료 (D)
-[TradingView] Weekly 캡처 완료 (W)
-[TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] HIMS 차트 5개 처리 완료
+[[NASDAQ/NYSE 차트분석]] BLBD 차트 5개 처리 완료
 [TradingView] RH 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
@@ -484,6 +487,118 @@
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
 [[NASDAQ/NYSE 차트분석]] RH 차트 5개 처리 완료
+[TradingView] PATH 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] PATH 차트 5개 처리 완료
+[TradingView] CAMT 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] CAMT 차트 5개 처리 완료
+[TradingView] FSLR 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] FSLR 차트 5개 처리 완료
+[TradingView] PLAB 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] PLAB 차트 5개 처리 완료
+[TradingView] SEDG 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] SEDG 차트 5개 처리 완료
+[TradingView] BKV 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] BKV 차트 5개 처리 완료
+[TradingView] AG 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] AG 차트 5개 처리 완료
+[TradingView] AUR 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] AUR 차트 5개 처리 완료
+[TradingView] FIG 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] FIG 차트 5개 처리 완료
+[TradingView] UAA 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] UAA 차트 5개 처리 완료
+[TradingView] AI 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] AI 차트 5개 처리 완료
+[TradingView] HIMS 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] HIMS 차트 5개 처리 완료
+[TradingView] NOW 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] NOW 차트 5개 처리 완료
+[TradingView] UEC 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] UEC 차트 5개 처리 완료
+[TradingView] APLD 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] APLD 차트 5개 처리 완료
+[TradingView] CAI 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] CAI 차트 5개 처리 완료
 [TradingView] GT 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
@@ -498,6 +613,34 @@
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
 [[NASDAQ/NYSE 차트분석]] JOBY 차트 5개 처리 완료
+[TradingView] ONDS 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] ONDS 차트 5개 처리 완료
+[TradingView] UMC 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] UMC 차트 5개 처리 완료
+[TradingView] AMBA 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] AMBA 차트 5개 처리 완료
+[TradingView] APTV 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] APTV 차트 5개 처리 완료
 [TradingView] BFAM 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
@@ -512,13 +655,34 @@
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
 [[NASDAQ/NYSE 차트분석]] BIDU 차트 5개 처리 완료
-[TradingView] DAN 브라우저 세션 시작...
+[TradingView] BULL 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
 [TradingView] Daily 캡처 완료 (D)
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] DAN 차트 5개 처리 완료
+[[NASDAQ/NYSE 차트분석]] BULL 차트 5개 처리 완료
+[TradingView] CRDO 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] CRDO 차트 5개 처리 완료
+[TradingView] DY 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] DY 차트 5개 처리 완료
+[TradingView] FIS 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] FIS 차트 5개 처리 완료
 [TradingView] FLO 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
@@ -526,13 +690,34 @@
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
 [[NASDAQ/NYSE 차트분석]] FLO 차트 5개 처리 완료
-[TradingView] IONS 브라우저 세션 시작...
+[TradingView] GDS 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
 [TradingView] Daily 캡처 완료 (D)
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] IONS 차트 5개 처리 완료
+[[NASDAQ/NYSE 차트분석]] GDS 차트 5개 처리 완료
+[TradingView] ACMR 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] ACMR 차트 5개 처리 완료
+[TradingView] GIL 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] GIL 차트 5개 처리 완료
+[TradingView] LRCX 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] LRCX 차트 5개 처리 완료
 [TradingView] NIO 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
@@ -540,6 +725,13 @@
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
 [[NASDAQ/NYSE 차트분석]] NIO 차트 5개 처리 완료
+[TradingView] SMCI 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] SMCI 차트 5개 처리 완료
 [TradingView] ASST 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
@@ -561,66 +753,101 @@
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
 [[NASDAQ/NYSE 차트분석]] BMNR 차트 5개 처리 완료
-[TradingView] ACMR 브라우저 세션 시작...
+[TradingView] CRCL 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
 [TradingView] Daily 캡처 완료 (D)
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] ACMR 차트 5개 처리 완료
-[TradingView] AMBA 브라우저 세션 시작...
+[[NASDAQ/NYSE 차트분석]] CRCL 차트 5개 처리 완료
+[TradingView] BVN 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
 [TradingView] Daily 캡처 완료 (D)
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] AMBA 차트 5개 처리 완료
-[TradingView] UMC 브라우저 세션 시작...
+[[NASDAQ/NYSE 차트분석]] BVN 차트 5개 처리 완료
+[TradingView] CENX 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
 [TradingView] Daily 캡처 완료 (D)
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] UMC 차트 5개 처리 완료
-[TradingView] CAMT 브라우저 세션 시작...
+[[NASDAQ/NYSE 차트분석]] CENX 차트 5개 처리 완료
+[TradingView] CLMT 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
 [TradingView] Daily 캡처 완료 (D)
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] CAMT 차트 5개 처리 완료
-[TradingView] CRDO 브라우저 세션 시작...
+[[NASDAQ/NYSE 차트분석]] CLMT 차트 5개 처리 완료
+[TradingView] CLSK 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
 [TradingView] Daily 캡처 완료 (D)
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] CRDO 차트 5개 처리 완료
-[TradingView] GDS 브라우저 세션 시작...
+[[NASDAQ/NYSE 차트분석]] CLSK 차트 5개 처리 완료
+[TradingView] ERO 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
 [TradingView] Daily 캡처 완료 (D)
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] GDS 차트 5개 처리 완료
-[TradingView] SMCI 브라우저 세션 시작...
+[[NASDAQ/NYSE 차트분석]] ERO 차트 5개 처리 완료
+[TradingView] GLXY 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
 [TradingView] Daily 캡처 완료 (D)
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] SMCI 차트 5개 처리 완료
-[TradingView] UAA 브라우저 세션 시작...
+[[NASDAQ/NYSE 차트분석]] GLXY 차트 5개 처리 완료
+[TradingView] IREN 브라우저 세션 시작...
 [TradingView] 1H 캡처 완료 (60)
 [TradingView] 4H 캡처 완료 (240)
 [TradingView] Daily 캡처 완료 (D)
 [TradingView] Weekly 캡처 완료 (W)
 [TradingView] Monthly 캡처 완료 (M)
-[[NASDAQ/NYSE 차트분석]] UAA 차트 5개 처리 완료
+[[NASDAQ/NYSE 차트분석]] IREN 차트 5개 처리 완료
+[TradingView] WLK 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] WLK 차트 5개 처리 완료
+[TradingView] AA 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] AA 차트 5개 처리 완료
+[TradingView] PEGA 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] PEGA 차트 5개 처리 완료
+[TradingView] HUBS 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] HUBS 차트 5개 처리 완료
+[TradingView] LUNR 브라우저 세션 시작...
+[TradingView] 1H 캡처 완료 (60)
+[TradingView] 4H 캡처 완료 (240)
+[TradingView] Daily 캡처 완료 (D)
+[TradingView] Weekly 캡처 완료 (W)
+[TradingView] Monthly 캡처 완료 (M)
+[[NASDAQ/NYSE 차트분석]] LUNR 차트 5개 처리 완료
 [[NASDAQ/NYSE 차트분석]] 차트 캡처 완료
-[[NASDAQ/NYSE 차트분석]] Google Sheets 업데이트 완료 (52개 종목)
-[SEC] 공시 경고: 251/251종목 확인 · 🔴 4 · 🟠 21 (38초)
+[[NASDAQ/NYSE 차트분석]] Google Sheets 업데이트 완료 (85개 종목)
+[SEC] 공시 경고: 245/245종목 확인 · 🔴 2 · 🟠 24 (35초)
 [공매도] FINRA 2026-11-30 기준 22,555종목
-[Paper Trading] NASDAQ ranked_df 스냅샷 저장 완료 (251개 종목)
+[Paper Trading] NASDAQ ranked_df 스냅샷 저장 완료 (245개 종목)
 
-[요약] 전 종목 스캔 완료 – 총 4318.5초 (71.97분) 소요
+[요약] 전 종목 스캔 완료 – 총 5629.5초 (93.83분) 소요

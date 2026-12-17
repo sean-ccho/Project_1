@@ -76,10 +76,22 @@
       "equity": 4760.66,
       "cash": 29.57,
       "positions": 5
+    },
+    {
+      "date": "2026-12-15",
+      "equity": 4671.75,
+      "cash": 29.57,
+      "positions": 5
+    },
+    {
+      "date": "2026-12-16",
+      "equity": 4831.93,
+      "cash": 29.57,
+      "positions": 5
     }
   ],
   "last_run": {
-    "date": "2026-12-14",
+    "date": "2026-12-16",
     "buys": [],
     "sells": [],
     "cancelled": [],

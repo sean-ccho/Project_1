@@ -1,20 +1,31 @@
 ============================================================
 [Unified Paper Trading] PT-1 실행 시작
 ============================================================
-2026-12-16 17:18:02,704 [INFO] paper_trading.runner — [Runner] SP500 snapshot 로드: 130개 종목
+2026-12-17 05:33:23,051 [INFO] paper_trading.runner — [Runner] SP500 snapshot 로드: 130개 종목
 [Unified PT] SP500 snapshot 로드: 130개 종목
-2026-12-16 17:18:02,711 [INFO] paper_trading.runner — [Runner] NASDAQ snapshot 로드: 251개 종목
-[Unified PT] NASDAQ snapshot 로드: 251개 종목
-[Unified PT] 합산 완료: 364개 종목 (SP500 130 + NASDAQ 251개, 중복 제거 후)
-[Unified PT] 건너뜀: 스냅샷에 일봉 날짜(_bar_date)가 없음 — 매매 없이 일일 리포트만 발송
-[Unified PT] 거래일(일봉 날짜): None
-[Unified PT] 골든크로스임박 종목: 58개
+2026-12-17 05:33:23,059 [INFO] paper_trading.runner — [Runner] NASDAQ snapshot 로드: 245개 종목
+[Unified PT] NASDAQ snapshot 로드: 245개 종목
+[Unified PT] 합산 완료: 360개 종목 (SP500 130 + NASDAQ 245개, 중복 제거 후)
+[Unified PT] 거래일(일봉 날짜): 2026-12-16
+[Unified PT] 골든크로스임박 종목: 72개
+2026-12-17 05:33:24,391 [INFO] paper_trading.candidate_selector — [전략점수 분포] ~4.0: 179 | 4.0~5.0: 25 | 5.0~5.5: 19 | 5.5~6.0: 34 | 6.0+: 100
+2026-12-17 05:33:24,403 [INFO] paper_trading.candidate_selector — [CandidateSelector] Regime=bear | Filtered=7/360 | Selected: CDNA (CCS=0.4753)
+2026-12-17 05:33:24,406 [INFO] paper_trading.engine — [PaperTrading] 교체 기준 미달 — 매수 안 함
 [Unified PT] 매도=0 매수=0 보유=2종목
+[Unified PT] 레짐=bear | 필터={'지수ETF': 3, '전략점수<6.0': 257, '바닥반등_52주과열': 1, '판단등급_미달': 80, '과열_차단': 7, '유동성_부족': 0, '어닝_임박': 1, '보유_중복': 0, '같은회사_중복': 0, '모멘텀_ADX부족': 1, '바닥_RSI데드존': 3, '섹터_집중': 0, '_통과': 7, '_전체': 360}
+[Unified PT] 스킵 사유: 교체_미달
+[Unified PT] Top5 후보:
+  CDNA   CCS=0.4753 전략=📈 모멘텀 섹터=Healthcare
+2026-12-17 05:33:26,766 [INFO] paper_trading.sheet_sync — [SheetSync] 거래로그 다시 쓰기: 페이퍼_거래로그 138줄
+2026-12-17 05:33:28,789 [INFO] paper_trading.sheet_sync — [SheetSync] 포지션현황 업데이트: 2개 종목
+2026-12-17 05:33:30,959 [INFO] paper_trading.sheet_sync — [SheetSync] 성과요약 업데이트: 68건 거래
+[Unified PT] 구글 시트 동기화 완료
 [OHLCV] 배치 다운로드 1/2 (50개 종목, period=2y)...
 [OHLCV] 배치 다운로드 2/2 (16개 종목, period=2y)...
 [DataValidator] 데이터 품질 경고 1건 — 정보용, 데이터는 그대로 씀
   상장 이후 종가 빈 값 30% 넘음 — 1종목: ACA 97%
-[Email] 페이퍼 트레이딩 알림 발송 완료 (매도 0건, 매수 0건, 재평가 0건, 재평가실패 0건, 후보 0건) → chunghwan14@gmail.com
+[Unified PT] $5,000 계좌 탭 '페이퍼_계좌' 동기화 완료
+[Email] 페이퍼 트레이딩 알림 발송 완료 (매도 0건, 매수 0건, 재평가 0건, 재평가실패 0건, 후보 1건) → chunghwan14@gmail.com
 ============================================================
 [Unified Paper Trading] 완료
 ============================================================

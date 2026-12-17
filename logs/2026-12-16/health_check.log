@@ -1,19 +1,19 @@
 ============================================================
-  ❌ Health Check (LOG_DATE 2026-12-16, 스냅샷 일봉 None): UNHEALTHY — 실패 2 · 경고 3 · 통과 11
+  ✅ Health Check (LOG_DATE 2026-12-16, 스냅샷 일봉 2026-12-16): HEALTHY — 실패 0 · 경고 0 · 통과 16
 ============================================================
-  ⚠️ pt1 상태: 마지막 처리 2026-12-15 (스냅샷 일봉을 몰라 비교 못 함)
+  ✅ pt1 상태: 일봉 2026-12-16 처리됨
   ✅ pt1/positions.json: 2개 항목
   ✅ pt1/trades.json: 68개 항목
-  ⚠️ pt_spy 상태: 마지막 처리 2026-12-14 (스냅샷 일봉을 몰라 비교 못 함)
+  ✅ pt_spy 상태: 일봉 2026-12-16 처리됨
   ✅ pt_spy/positions.json: 1개 항목
   ✅ pt_spy/trades.json: 0개 항목
   ✅ pt_spy/account.json: OK
-  ⚠️ pt_swing 상태: 마지막 처리 2026-12-14 (스냅샷 일봉을 몰라 비교 못 함)
+  ✅ pt_swing 상태: 일봉 2026-12-16 처리됨
   ✅ pt_swing/positions.json: 5개 항목
   ✅ pt_swing/trades.json: 0개 항목
   ✅ pt_swing/account.json: OK
-  ❌ sp500_ranked.parquet 일봉: _bar_date 을 읽지 못함
-  ❌ nasdaq_ranked.parquet 일봉: _bar_date 을 읽지 못함
+  ✅ sp500_ranked.parquet 일봉: 일봉 2026-12-16
+  ✅ nasdaq_ranked.parquet 일봉: 일봉 2026-12-16
   ✅ 스텝 로그: 6개 모두 있음
   ✅ 에러 로그: 우리 모듈의 [ERROR]·Traceback 없음
   ✅ PT-1 메일: 발송 완료
