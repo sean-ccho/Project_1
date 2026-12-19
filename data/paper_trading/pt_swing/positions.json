@@ -11,8 +11,8 @@
     "setup": "swing",
     "highest_price": 159.98,
     "highest_close": 156.67,
-    "last_close": 137.77000427246094,
-    "bars_held": 13,
+    "last_close": 141.22000122070312,
+    "bars_held": 14,
     "signal_date": "2026-11-27",
     "signal_close": 150.49000549316406,
     "atr_at_signal": 0.0,
@@ -21,7 +21,7 @@
     "target_price": null,
     "hold_bars": 42,
     "planned_exit": "2027-02-01",
-    "last_bar_date": "2026-12-17",
+    "last_bar_date": "2026-12-18",
     "dividend_cash": 1.5,
     "dividends_paid": [
       "2026-12-02"
@@ -39,8 +39,8 @@
     "setup": "swing",
     "highest_price": 488.53,
     "highest_close": 485.35,
-    "last_close": 471.95001220703125,
-    "bars_held": 12,
+    "last_close": 475.5400085449219,
+    "bars_held": 13,
     "signal_date": "2026-11-30",
     "signal_close": 466.5199890136719,
     "atr_at_signal": 0.0,
@@ -49,7 +49,7 @@
     "target_price": null,
     "hold_bars": 42,
     "planned_exit": "2027-02-02",
-    "last_bar_date": "2026-12-17"
+    "last_bar_date": "2026-12-18"
   },
   {
     "ticker": "COF",
@@ -63,8 +63,8 @@
     "setup": "swing",
     "highest_price": 186.86,
     "highest_close": 182.9,
-    "last_close": 169.27000427246094,
-    "bars_held": 11,
+    "last_close": 170.9499969482422,
+    "bars_held": 12,
     "signal_date": "2026-12-01",
     "signal_close": 182.5399932861328,
     "atr_at_signal": 0.0,
@@ -73,7 +73,7 @@
     "target_price": null,
     "hold_bars": 42,
     "planned_exit": "2027-02-03",
-    "last_bar_date": "2026-12-17"
+    "last_bar_date": "2026-12-18"
   },
   {
     "ticker": "APP",
@@ -85,10 +85,10 @@
     "ccs_score": 0.5723,
     "sector": "Communication Services",
     "setup": "swing",
-    "highest_price": 463.0,
-    "highest_close": 448.53,
-    "last_close": 448.2099914550781,
-    "bars_held": 8,
+    "highest_price": 496.56,
+    "highest_close": 491.71,
+    "last_close": 491.7099914550781,
+    "bars_held": 10,
     "signal_date": "2026-12-03",
     "signal_close": 400.8299865722656,
     "atr_at_signal": 0.0,
@@ -97,8 +97,8 @@
     "target_price": null,
     "hold_bars": 42,
     "planned_exit": "2027-02-05",
-    "last_bar_date": "2026-12-16",
-    "missing_bars": 1
+    "last_bar_date": "2026-12-18",
+    "missing_bars": 0
   },
   {
     "ticker": "QCOM",
@@ -110,10 +110,10 @@
     "ccs_score": 0.5966,
     "sector": "Technology",
     "setup": "swing",
-    "highest_price": 168.48,
-    "highest_close": 168.01,
-    "last_close": 168.00999450683594,
-    "bars_held": 8,
+    "highest_price": 170.63,
+    "highest_close": 168.85,
+    "last_close": 168.85000610351562,
+    "bars_held": 9,
     "signal_date": "2026-12-04",
     "signal_close": 161.97000122070312,
     "atr_at_signal": 0.0,
@@ -122,6 +122,6 @@
     "target_price": null,
     "hold_bars": 42,
     "planned_exit": "2027-02-08",
-    "last_bar_date": "2026-12-17"
+    "last_bar_date": "2026-12-18"
   }
 ]

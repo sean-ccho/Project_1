@@ -94,18 +94,32 @@
       "equity": 5054.95,
       "cash": 29.57,
       "positions": 5
+    },
+    {
+      "date": "2026-12-18",
+      "equity": 5185.79,
+      "cash": 29.57,
+      "positions": 5
     }
   ],
   "last_run": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "buys": [],
     "sells": [],
     "cancelled": [],
     "orders": [],
-    "candidates": [],
+    "candidates": [
+      {
+        "ticker": "CMCSA",
+        "score": 0.4826,
+        "strategy": "📈 모멘텀",
+        "sector": "Communication Services",
+        "close": 26.6200008392334
+      }
+    ],
     "actions": [],
-    "regime": "bear",
+    "regime": "neutral",
     "skip": "빈 슬롯 없음",
-    "pool": 0
+    "pool": 1
   }
 }

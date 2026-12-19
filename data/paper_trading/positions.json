@@ -22,11 +22,26 @@
     "star_rating": "★★★★★ (6.0)",
     "ccs_score": 0.4542,
     "sector": "Energy",
-    "highest_price": 74.25,
+    "highest_price": 79.69000244140625,
     "defer_count": 0,
     "trailing_stop_override": null,
     "last_defer_date": null,
     "defer_debug": null,
     "entry_rsi": 35.36082942704874
+  },
+  {
+    "ticker": "FTNT",
+    "entry_price": 189.82000732421875,
+    "entry_date": "2026-12-18",
+    "strategy": "📈 모멘텀",
+    "star_rating": "★★★★★ (12.0)",
+    "ccs_score": 0.5812,
+    "sector": "Technology",
+    "highest_price": 189.82000732421875,
+    "defer_count": 0,
+    "trailing_stop_override": null,
+    "last_defer_date": null,
+    "defer_debug": null,
+    "entry_rsi": 68.29218091990958
   }
 ]
