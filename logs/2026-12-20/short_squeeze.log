@@ -1,0 +1,6 @@
+[공매도] FINRA 2026-11-30 기준 22,555종목
+[숏스퀴즈] 나스닥 스크리너 실패 → FTP 상장 목록으로 대신: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=60)
+[ticker_fetcher] 나스닥 FTP 서버에서 종목 리스트 다운로드 중...
+[ticker_fetcher] 총 5868개 종목 로드 → 비표준 심볼 453개 제거 → 5415개 보통주
+[숏스퀴즈] 대상 3,627종목 · 후보 150 · 🔥 진행 가능 0 · 대기 45 (FINRA 2026-11-30 기준)
+[숏스퀴즈] 저장 data/paper_trading/squeeze_watch.parquet (245행)
