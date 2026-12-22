@@ -1566,5 +1566,23 @@
     "defer_count": 0,
     "entry_rsi": 39.52998344132794,
     "actual_max_upside_pct": 0.0231
+  },
+  {
+    "ticker": "AMGN",
+    "entry_date": "2026-11-30",
+    "exit_date": "2026-12-21",
+    "entry_price": 466.5199890136719,
+    "exit_price": 470.1300048828125,
+    "return_pct": 0.0077,
+    "holding_days": 21,
+    "highest_price": 485.3500061035156,
+    "strategy": "📈 모멘텀",
+    "star_rating": "★★★★★ (12.5)",
+    "ccs_score": 0.6512,
+    "sector": "Healthcare",
+    "exit_reason": "장기보유(21일,+0.8%)",
+    "defer_count": 0,
+    "entry_rsi": 57.687991444776905,
+    "actual_max_upside_pct": 0.0404
   }
 ]
