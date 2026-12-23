@@ -3,8 +3,8 @@
 """내계좌 장중 30분 체크 (account-watch).
 
 장중(09:30~16:15 ET, 평일)에 30분마다 '내계좌'·'관심종목' 탭을 **읽기만** 하고 Yahoo 일봉(오늘 봉 = 장중 값)으로:
-  1) 매번 ntfy 로 요약 푸시 — 종목별 현재가 · 오늘 ±% · 매수가 대비 ±%, 오늘 손익·평가 손익
-  2) 새 알림이 있을 때만 ntfy(높은 우선순위) + Gmail 메일
+  1) 매번 ntfy 로 요약 푸시 — 고정 종목(NBM.V 네오배터리)을 맨 위에 두고 종목별 현재가 · 오늘 ±% · 매수가 대비 ±% · RSI(일·주·월), 오늘 손익·평가 손익
+  2) 새 알림이 있을 때만 ntfy(높은 우선순위) + Gmail 메일 (표 맨 위에 NBM.V + RSI 일·주·월 포함)
      🛑 손절가 아래 (현재가 또는 장중 저가) · ⚠️ 손절가 3% 이내 · 🎯 목표가 (현재가 또는 장중 고가)
      🚀/📉 전날 종가 대비 ±5% · 👀 관심종목 목표가 (조건 이하/이상)
      📅 보유 종목 실적 — 결정 마감 2거래일 전 · 당일 (2026-10-29, 밤 리포트가 시트에 쓴 실적일·실적 평균·최악·시간으로
@@ -51,7 +51,9 @@ from screener.config import (
 )
 from screener.portfolio_report import (STOP_NEAR_PCT, WATCHLIST_WORKSHEET, _open_sheet, _to_float, is_closed,
                                        is_sample, market_ticker, split_basis)
+from screener.chart_ma import pine_rsi
 from screener.earnings_moves import alert_stage, alert_text, decision_of, stats_from_sheet
+from screener.ma_cross import to_bars
 from screener.watch_news import Headline, headlines
 from screener.watch_sec import ICON as SEC_ICON
 from screener.watch_sec import Filing, fetch_new_filings
@@ -67,6 +69,9 @@ NTFY_URL = "https://ntfy.sh"
 ACCOUNT_URL = "https://seancho.vercel.app/quant/account"
 CAD_EXCHANGES = ("TSX", "TSXV", "CSE")
 _CAD_SUFFIX = re.compile(r"\.(V|TO|CN|NE)$")
+PINNED_TICKERS: tuple[tuple[str, str], ...] = (("NBM.V", "네오배터리"),)  # ntfy · 메일 맨 위에 고정 표시 (보유 중이 아니어도)
+RSI_PERIOD = 14
+RSI_HISTORY_PERIOD = "10y"       # 월봉 RSI(14) 가 TradingView 와 수렴하도록 10년 일봉 (≈120개월)
 
 _ICON = {"stop": "🛑", "near": "⚠️", "target": "🎯", "up": "🚀", "down": "📉", "watch": "👀", "earn": "📅", "split": "✂️"}
 
@@ -234,6 +239,84 @@ def fetch_quotes(tickers: list[str], today: date) -> dict[str, Quote]:
     except Exception as exc:  # noqa: BLE001
         print(f"[계좌감시] 분할 보정 건너뜀: {exc}")
     return quotes_from_frame(df, symbols, today)
+
+
+@dataclass(frozen=True)
+class RsiTriple:
+    """한 종목의 일·주·월봉 RSI(14) — TradingView ta.rsi(close, 14) 기준 (분할만 반영)."""
+
+    daily: Optional[float]
+    weekly: Optional[float]
+    monthly: Optional[float]
+
+
+def _last_rsi(close: pd.Series, period: int = RSI_PERIOD) -> Optional[float]:
+    if len(close) < period + 1:
+        return None
+    val = pine_rsi(close, period).iloc[-1]
+    return round(float(val), 1) if pd.notna(val) else None
+
+
+def rsi_from_close(close: pd.Series, quote: Optional[Quote] = None) -> RsiTriple:
+    """분할만 반영한 일봉 종가 + 장중 시세 → 일·주·월봉 RSI(14) (진행 중인 오늘·이번 주·이번 달 봉 반영)."""
+    s = close.dropna().astype("float64")
+    if s.empty:
+        return RsiTriple(None, None, None)
+    idx = pd.DatetimeIndex(s.index)
+    if idx.tz is not None:
+        idx = idx.tz_localize(None)
+    s = pd.Series(s.to_numpy(), index=idx.normalize(), name=s.name)
+    s = s[~s.index.duplicated(keep="last")].sort_index()
+    if quote is not None:
+        bar_ts = pd.Timestamp(quote.bar_date)
+        if bar_ts >= s.index[-1]:
+            s.loc[bar_ts] = float(quote.price)
+            s = s.sort_index()
+    return RsiTriple(
+        daily=_last_rsi(s),
+        weekly=_last_rsi(to_bars(s, "W")),
+        monthly=_last_rsi(to_bars(s, "M")),
+    )
+
+
+def rsi_from_frame(df: pd.DataFrame, symbols: dict[str, str],
+                   quotes: Optional[dict[str, Quote]] = None) -> dict[str, RsiTriple]:
+    """yf.download(group_by="ticker") 일봉 히스토리 → {시트 티커: RsiTriple}."""
+    out: dict[str, RsiTriple] = {}
+    if df is None or df.empty or not symbols:
+        return out
+    if not isinstance(df.columns, pd.MultiIndex):
+        df = pd.concat({next(iter(symbols.values())): df}, axis=1)
+    have = set(df.columns.get_level_values(0))
+    quotes = quotes or {}
+    for ticker, sym in symbols.items():
+        if sym not in have:
+            continue
+        sub = df[sym]
+        if "Close" not in sub.columns:
+            continue
+        out[ticker] = rsi_from_close(sub["Close"], quotes.get(ticker))
+    return out
+
+
+def fetch_rsi(tickers: list[str], quotes: Optional[dict[str, Quote]] = None) -> dict[str, RsiTriple]:
+    """요약 대상 종목의 10년 일봉(auto_adjust=False)을 받아 일·주·월봉 RSI(14)를 계산한다. 실패해도 빈 dict."""
+    symbols = {t: _yf_symbol(t) for t in dict.fromkeys(tickers)}
+    if not symbols:
+        return {}
+    try:
+        df = yf.download(list(dict.fromkeys(symbols.values())), period=RSI_HISTORY_PERIOD, interval="1d",
+                         auto_adjust=False, group_by="ticker", progress=False, threads=True, actions=True)
+    except Exception as exc:  # noqa: BLE001 — RSI 는 표시 전용이라 실패해도 알림·요약은 그대로
+        print(f"[계좌감시] RSI 이력 받기 실패 (건너뜀): {exc}")
+        return {}
+    try:
+        from data.validators import repair_unapplied_splits
+        if isinstance(df.columns, pd.MultiIndex):
+            df = repair_unapplied_splits(df)[0]
+    except Exception as exc:  # noqa: BLE001
+        print(f"[계좌감시] RSI 분할 보정 건너뜀: {exc}")
+    return rsi_from_frame(df, symbols, quotes)
 
 
 def split_basis_alerts(rows: list[dict[str, str]], quotes: dict[str, "Quote"],
@@ -434,8 +517,32 @@ def _alert_lines(a: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def build_summary(rows: list[dict[str, str]], quotes: dict[str, Quote], now: datetime) -> tuple[str, str]:
-    """(제목, 본문) — 종목별 한 줄 + 오늘 손익·평가 손익 합계 (USD · C$ 따로)."""
+def _ticker_label(ticker: str, pinned_names: dict[str, str]) -> str:
+    name = pinned_names.get(ticker)
+    return f"{ticker} ({name})" if name else ticker
+
+
+def _rsi_line(r: Optional[RsiTriple]) -> Optional[str]:
+    if r is None or (r.daily is None and r.weekly is None and r.monthly is None):
+        return None
+    fmt = lambda v: "—" if v is None else f"{v:.1f}"  # noqa: E731
+    return f"  RSI 일 {fmt(r.daily)} · 주 {fmt(r.weekly)} · 월 {fmt(r.monthly)}"
+
+
+def _ordered_summary_tickers(pos: dict[str, dict[str, Any]],
+                             pinned: tuple[tuple[str, str], ...]) -> tuple[list[str], list[str]]:
+    """(고정 종목 중 비보유, 보유 종목[고정 종목 우선]) — 항상 고정 종목(NBM.V)이 맨 위에 오도록."""
+    pinned_only = [t for t, _ in pinned if t not in pos]
+    pinned_held = [t for t, _ in pinned if t in pos]
+    pinned_held_set = set(pinned_held)
+    other_held = [t for t in pos if t not in pinned_held_set]
+    return pinned_only, pinned_held + other_held
+
+
+def build_summary(rows: list[dict[str, str]], quotes: dict[str, Quote], now: datetime,
+                  rsi: Optional[dict[str, RsiTriple]] = None,
+                  pinned: tuple[tuple[str, str], ...] = PINNED_TICKERS) -> tuple[str, str]:
+    """(제목, 본문) — 고정 종목(NBM.V) 맨 위 + 종목별 현재가·등락·RSI(일/주/월) + 오늘·평가 손익 (USD · C$ 따로)."""
     spy = quotes.get("SPY")
     spy_txt = f" · SPY {spy.day_pct:+.2%}" if spy and spy.day_pct is not None else ""
     title = f"내계좌 {now:%H:%M}{spy_txt}"
@@ -444,12 +551,32 @@ def build_summary(rows: list[dict[str, str]], quotes: dict[str, Quote], now: dat
     unreal = {False: 0.0, True: 0.0}
     has = {False: False, True: False}
     today = now.date()
-    for t, p in positions(rows).items():
+    pos = positions(rows)
+    rsi_map = rsi or {}
+    pinned_names = dict(pinned)
+    pinned_only, held_order = _ordered_summary_tickers(pos, pinned)
+
+    def append_stock(ticker: str, buy: Optional[float], cad: bool) -> None:
+        label = _ticker_label(ticker, pinned_names)
+        q = quotes.get(ticker)
+        if q is None:
+            lines.append(f"{label} 시세 없음")
+            return
+        lines.append(f"{label} {_context(q, buy, cad).removeprefix('현재 ')}")
+        rl = _rsi_line(rsi_map.get(ticker))
+        if rl:
+            lines.append(rl)
+
+    for t in pinned_only:
+        append_stock(t, None, is_cad(t))
+    if pinned_only and held_order:
+        lines.append("")
+    for t in held_order:
+        p = pos[t]
+        append_stock(t, p["buy"], p["cad"])
         q = quotes.get(t)
         if q is None:
-            lines.append(f"{t} 시세 없음")
             continue
-        lines.append(f"{t} {_context(q, p['buy'], p['cad']).removeprefix('현재 ')}")
         for r in p["rows"]:
             qty, buy = _to_float(r.get("수량")), _to_float(r.get("매수가"))
             if not qty:
@@ -506,7 +633,26 @@ def send_ntfy(topic: str, title: str, body: str, priority: int = 3, tags: Option
         return False
 
 
-def _email_html(alerts: list[dict[str, str]], rows: list[dict[str, str]], quotes: dict[str, Quote]) -> str:
+def _rsi_html(r: Optional[RsiTriple]) -> str:
+    """일/주/월 RSI(14) HTML 셀 — 70 이상 빨강, 30 이하 초록."""
+    if r is None or (r.daily is None and r.weekly is None and r.monthly is None):
+        return "—"
+
+    def part(v: Optional[float]) -> str:
+        if v is None:
+            return "—"
+        if v >= 70:
+            return f"<span style='color:#c0392b;font-weight:600'>{v:.1f}</span>"
+        if v <= 30:
+            return f"<span style='color:#1e8449;font-weight:600'>{v:.1f}</span>"
+        return f"{v:.1f}"
+
+    return f"{part(r.daily)} / {part(r.weekly)} / {part(r.monthly)}"
+
+
+def _email_html(alerts: list[dict[str, str]], rows: list[dict[str, str]], quotes: dict[str, Quote],
+                rsi: Optional[dict[str, RsiTriple]] = None,
+                pinned: tuple[tuple[str, str], ...] = PINNED_TICKERS) -> str:
     def li(a: dict[str, Any]) -> str:
         news = "".join(
             f"<br><span style='color:#6b7280'>↳</span> <a href='{html.escape(h.url, quote=True)}'>{html.escape(h.title)}</a>"
@@ -515,19 +661,55 @@ def _email_html(alerts: list[dict[str, str]], rows: list[dict[str, str]], quotes
         return f"<li style='margin:4px 0'>{a['text']}{news}</li>"
 
     items = "".join(li(a) for a in alerts)
-    th = "".join(f"<th style='padding:4px 8px;text-align:right;border-bottom:1px solid #d1d5db'>{h}</th>"
-                 for h in ("티커", "현재가", "오늘", "매수 대비", "손절까지", "목표까지"))
+    cols = ("티커", "현재가", "오늘", "매수 대비", "손절까지", "목표까지", "RSI (일/주/월)")
+    th = "".join(
+        f"<th style='padding:4px 8px;text-align:{'left' if i == 0 else 'right'};border-bottom:1px solid #d1d5db'>{h}</th>"
+        for i, h in enumerate(cols)
+    )
+    pos = positions(rows)
+    rsi_map = rsi or {}
+    pinned_names = dict(pinned)
+    pinned_only, held_order = _ordered_summary_tickers(pos, pinned)
+
+    def row_tr(cells: list[str], style: str = "") -> str:
+        tds = "".join(
+            f"<td style='padding:4px 8px;text-align:{'left' if i == 0 else 'right'};white-space:nowrap'>{c}</td>"
+            for i, c in enumerate(cells)
+        )
+        return f"<tr{f' style={style!r}' if style else ''}>{tds}</tr>"
+
     body = ""
-    for t, p in positions(rows).items():
+    for idx, t in enumerate(pinned_only):
+        q = quotes.get(t)
+        if q is None:
+            continue
+        sep = ";border-bottom:2px solid #e5e7eb" if idx == len(pinned_only) - 1 and held_order else ""
+        cells = [
+            f"<b>{html.escape(_ticker_label(t, pinned_names))}</b>",
+            _money(q.price, is_cad(t)),
+            "거래 없음" if q.stale else _pct(q.day_pct),
+            "—", "—", "—",
+            _rsi_html(rsi_map.get(t)),
+        ]
+        body += row_tr(cells, f"background:#f8fafc{sep}")
+    for t in held_order:
+        p = pos[t]
         q = quotes.get(t)
         if q is None:
             continue
         stop = max(p["stops"]) if p["stops"] else None
         target = min(p["targets"]) if p["targets"] else None
-        cells = [t, _money(q.price, p["cad"]), "거래 없음" if q.stale else _pct(q.day_pct),
-                 _pct(q.price / p["buy"] - 1) if p["buy"] else "—",
-                 _pct(q.price / stop - 1) if stop else "—", _pct(target / q.price - 1) if target else "—"]
-        body += "<tr>" + "".join(f"<td style='padding:4px 8px;text-align:right'>{c}</td>" for c in cells) + "</tr>"
+        label = html.escape(_ticker_label(t, pinned_names))
+        cells = [
+            f"<b>{label}</b>" if t in pinned_names else label,
+            _money(q.price, p["cad"]),
+            "거래 없음" if q.stale else _pct(q.day_pct),
+            _pct(q.price / p["buy"] - 1) if p["buy"] else "—",
+            _pct(q.price / stop - 1) if stop else "—",
+            _pct(target / q.price - 1) if target else "—",
+            _rsi_html(rsi_map.get(t)),
+        ]
+        body += row_tr(cells)
     return (f"<div style='font-family:-apple-system,Segoe UI,sans-serif;font-size:14px'>"
             f"<div style='background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;padding:12px 16px'>"
             f"<b>장중 알림</b><ul style='margin:8px 0 0;padding-left:18px'>{items}</ul></div>"
@@ -537,8 +719,8 @@ def _email_html(alerts: list[dict[str, str]], rows: list[dict[str, str]], quotes
 
 
 def send_alert_email(alerts: list[dict[str, str]], rows: list[dict[str, str]], quotes: dict[str, Quote],
-                     now: datetime) -> bool:
-    """새 알림이 있을 때만 부른다 — 알림 목록 + 보유 표."""
+                     now: datetime, rsi: Optional[dict[str, RsiTriple]] = None) -> bool:
+    """새 알림이 있을 때만 부른다 — 알림 목록 + 보유 표 (맨 위 NBM.V · RSI 일/주/월 포함)."""
     if not EMAIL_PASSWORD:
         print("[계좌감시] EMAIL_PASSWORD 미설정 — 메일 건너뜀")
         return False
@@ -547,7 +729,7 @@ def send_alert_email(alerts: list[dict[str, str]], rows: list[dict[str, str]], q
         msg["From"] = EMAIL_SENDER
         msg["To"] = MY_ACCOUNT_EMAIL
         msg["Subject"] = f"⚠️ 장중 알림 {len(alerts)}건 · 내계좌 [{now:%H:%M} {now.tzname()}]"
-        msg.attach(MIMEText(_email_html(alerts, rows, quotes), "html", "utf-8"))
+        msg.attach(MIMEText(_email_html(alerts, rows, quotes, rsi=rsi), "html", "utf-8"))
         with smtplib.SMTP(SMTP_SERVER, SMTP_PORT) as server:
             server.starttls()
             server.login(EMAIL_SENDER, EMAIL_PASSWORD)
@@ -592,8 +774,10 @@ def run(state_path: Optional[Path] = None, force: bool = False, dry_run: bool = 
         except Exception as exc:
             print(f"[계좌감시] ❌ 시트 읽기 실패: {exc}")
             return 1
-    tickers = list(dict.fromkeys([r["티커"] for r in rows] + [w["티커"] for w in watch]))
-    print(f"[계좌감시] 보유 {len({r['티커'] for r in rows})} · 관심 {len(watch)}: {tickers}")
+    pinned_tickers = [t for t, _ in PINNED_TICKERS]
+    summary_tickers = list(dict.fromkeys(pinned_tickers + [r["티커"] for r in rows]))
+    tickers = list(dict.fromkeys(summary_tickers + [w["티커"] for w in watch]))
+    print(f"[계좌감시] 보유 {len({r['티커'] for r in rows})} · 관심 {len(watch)} · 고정 {len(pinned_tickers)}: {tickers}")
     if not tickers:
         return 0
 
@@ -605,6 +789,9 @@ def run(state_path: Optional[Path] = None, force: bool = False, dry_run: bool = 
     missing = [t for t in tickers if t not in quotes]
     if missing:
         print(f"[계좌감시] 시세 없음: {missing}")
+
+    # 분할 전 기준(split_basis_alerts)으로 시세를 스케일하기 전에 원 Yahoo 기준 가격으로 일·주·월 RSI 계산
+    rsi = fetch_rsi(summary_tickers, quotes)
 
     try:   # 보유 종목 분할 — 시트가 분할 전 기준이면 시세를 같은 기준으로 (못 받으면 그대로)
         from paper_trading.portfolio import fetch_splits
@@ -622,7 +809,7 @@ def run(state_path: Optional[Path] = None, force: bool = False, dry_run: bool = 
         attach_news(new, rows)
     except Exception as exc:  # noqa: BLE001 — 헤드라인은 덤이라 실패해도 알림은 그대로
         print(f"[계좌감시] 헤드라인 붙이기 실패: {type(exc).__name__}: {exc}")
-    title, summary = build_summary(rows, quotes, now)
+    title, summary = build_summary(rows, quotes, now, rsi=rsi)
     print(f"[계좌감시] 알림 {len(alerts)}건 (새 알림 {len(new)}건)")
     for a in alerts:
         print(f"  {'NEW ' if a in new else 'sent'} {_alert_lines(a)}")
@@ -644,7 +831,7 @@ def run(state_path: Optional[Path] = None, force: bool = False, dry_run: bool = 
         print(f"[계좌감시] ntfy {'✅' if pushed else '❌'}")
     else:
         print("[계좌감시] NTFY_TOPIC 미설정 — 푸시 건너뜀")
-    mailed = send_alert_email(new, rows, quotes, now) if new else False
+    mailed = send_alert_email(new, rows, quotes, now, rsi=rsi) if new else False
 
     if new and (pushed or mailed):
         state["sent"] = sorted(sent | {a["key"] for a in new if a["kind"] != "sec"})

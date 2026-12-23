@@ -153,6 +153,17 @@ EARNINGS_ALERT_DAYS = WINDOW_DAYS  # 실적 발표가 14일 안이면 알림 (20
 SEC_NEW_DAYS = 3           # 이 기간 안에 나온 🔴·🟠 공시는 메일 맨 위 알림으로도 올린다
 CORR_WINDOW = 120          # 평균상관 계산 거래일 수
 BETA_MIN_OBS = 120         # 베타 계산 최소 거래일 수
+# 이메일 리포트 맨 위에 항상 포함하는 고정 종목 (보유 중이 아니어도 분석해 맨 위에 표시 — 시트·알림·평균상관에는 섞지 않는다)
+PINNED_REPORT_TICKERS: tuple[tuple[str, str], ...] = (("NBM.V", "네오배터리"),)
+_CAD_SUFFIXES = (".V", ".TO", ".CN", ".NE")
+
+
+def order_report_tickers(
+    held: list[str],
+    pinned: tuple[tuple[str, str], ...] = PINNED_REPORT_TICKERS,
+) -> list[str]:
+    """이메일 표시 순서 — 고정 종목(NBM.V)을 맨 위에 두고(보유 중이어도 중복 없이), 나머지 보유 종목은 시트 순서로."""
+    return list(dict.fromkeys([t for t, _ in pinned] + list(held)))
 
 # ---------------------------------------------------------------------------
 # 지표 설정
@@ -1110,12 +1121,29 @@ def build_html_report(ticker_results: dict[str, dict[str, dict]], alerts: Option
   <div class="card">
 """
 
-    for ticker, tf_data in ticker_results.items():
+    pinned_names = dict(PINNED_REPORT_TICKERS)
+    ordered_tickers = [t for t in pinned_names if t in ticker_results] + [
+        t for t in ticker_results if t not in pinned_names
+    ]
+
+    for ticker in ordered_tickers:
+        tf_data = ticker_results[ticker]
         tv_ticker = tv_symbol(ticker, TRADINGVIEW_TICKER_MAP)
         tv_link = f"https://www.tradingview.com/chart/?symbol={tv_ticker}"
 
         current_price = tf_data.get("_price")
-        price_str = f"${current_price:.4f}" if current_price is not None else ""
+        cur = "C$" if ticker.upper().endswith(_CAD_SUFFIXES) else "$"
+        price_str = f"{cur}{current_price:.4f}" if current_price is not None else ""
+        pinned_label = pinned_names.get(ticker)
+        label_html = (
+            f"<span style='font-size:14px;font-weight:500;color:#64748b'>({pinned_label})</span>"
+            if pinned_label else ""
+        )
+        pinned_badge = (
+            "<span style='font-size:11px;font-weight:600;color:#1d4ed8;background:#eff6ff;"
+            "border:1px solid #bfdbfe;padding:2px 8px;border-radius:12px'>관심 고정</span>"
+            if tf_data.get("_pinned_only") else ""
+        )
 
         # 요약 배지
         daily = tf_data.get("Daily", {})
@@ -1140,6 +1168,8 @@ def build_html_report(ticker_results: dict[str, dict[str, dict]], alerts: Option
     <div class="section">
       <div class="ticker-hdr">
         <span class="ticker-sym">{ticker}</span>
+        {label_html}
+        {pinned_badge}
         <span class="price-tag">{price_str}</span>
         <a href="{tv_link}" class="tv-btn" target="_blank">TradingView →</a>
       </div>
@@ -1246,20 +1276,30 @@ def run_portfolio_report() -> bool:
     tickers, row_map, records = fetch_my_tickers()
     sync_trade_status(records)
     records = [r for r in records if not r.get("_closed") and not r.get("_sample")]  # 아래 분석·알림은 보유 중인 줄만
-    if not tickers:
+    held_set = set(tickers)
+    report_tickers = order_report_tickers(tickers)
+    if not report_tickers:
         print("[내계좌] 분석할 종목 없음. '내계좌' 시트에 티커를 추가하세요.")
         return False
 
-    # 2. 각 티커별 멀티 타임프레임 지표 계산 + 베타·평균상관
+    # 2. 각 티커별 멀티 타임프레임 지표 계산 + 베타·평균상관 (고정 종목 NBM.V 를 맨 위에)
     ticker_results: dict[str, dict[str, dict]] = {}
-    for ticker in tickers:
+    for ticker in report_tickers:
         print(f"\n[내계좌] ▶ {ticker} 분석 중...")
-        ticker_results[ticker] = analyze_ticker(ticker)
+        res = analyze_ticker(ticker)
+        if ticker not in held_set:
+            res["_pinned_only"] = True
+        ticker_results[ticker] = res
     spy = _fetch_ohlcv("SPY", "1d", "1y")
-    add_risk_stats(ticker_results, spy["Close"] if not spy.empty else None)
+    spy_close = spy["Close"] if not spy.empty else None
+    # 보유 종목끼리만 평균상관을 구하고, 비보유 고정 종목(NBM.V 등)은 베타만 따로 계산해 보유 상관에 섞지 않는다
+    add_risk_stats({t: ticker_results[t] for t in tickers}, spy_close)
+    for t in report_tickers:
+        if t not in held_set:
+            add_risk_stats({t: ticker_results[t]}, spy_close)
     accepts: dict[str, list[str]] = {}
-    sec = fetch_flags(tickers, earnings=accepts)  # SEC 공시 경고 + 실적 8-K 시각 (SEC_USER_AGENT 없으면 빈 dict)
-    for t in tickers:
+    sec = fetch_flags(report_tickers, earnings=accepts)  # SEC 공시 경고 + 실적 8-K 시각 (SEC_USER_AGENT 없으면 빈 dict)
+    for t in report_tickers:
         key = t.strip().upper().replace(".", "-")
         ticker_results[t]["_sec"] = sec.get(key, [])
         # 실적 때 움직임 — SEC 실적 8-K 시각, SEC 에 없는 종목(캐나다 등)은 yfinance 실적일
@@ -1271,18 +1311,20 @@ def run_portfolio_report() -> bool:
             print(f"[내계좌] {t} 실적 때 움직임: 지난 {st['n']}번 평균 ±{st['avg']:.1%} · 최악 {st['worst']:+.1%} · "
                   f"{st['timing'] or '시간 모름'}")
 
-    # 3. 시트 분석 컬럼 업데이트 (같은 티커 여러 줄이면 모두)
-    print("\n[내계좌] 시트 업데이트 중...")
-    rows_by_ticker: dict[str, list[int]] = {}
-    for rec in records:
-        rows_by_ticker.setdefault(str(rec.get("티커", "")).strip().upper(), []).append(int(rec["_row"]))
-    update_sheet_with_indicators(ticker_results, rows_by_ticker or row_map)
+    # 3. 시트 분석 컬럼 업데이트 (보유 중인 줄만 — 비보유 고정 종목은 시트에 쓰지 않는다)
+    if tickers:
+        print("\n[내계좌] 시트 업데이트 중...")
+        rows_by_ticker: dict[str, list[int]] = {}
+        for rec in records:
+            rows_by_ticker.setdefault(str(rec.get("티커", "")).strip().upper(), []).append(int(rec["_row"]))
+        update_sheet_with_indicators(ticker_results, rows_by_ticker or row_map)
 
     # 4. 알림 (손절가·실적 임박·관심종목 목표가) + HTML 이메일 빌드 & 발송
     try:   # 보유 종목 분할 (시트가 분할 전 기준이면 알림을 같은 기준으로) — 못 받아도 알림은 그대로
         from paper_trading.portfolio import fetch_splits
-        held_splits = fetch_splits(sorted({str(r.get("티커", "")).strip().upper() for r in records
-                                           if not r.get("_closed") and not r.get("_sample")}))
+        held_for_splits = sorted({str(r.get("티커", "")).strip().upper() for r in records
+                                  if not r.get("_closed") and not r.get("_sample")})
+        held_splits = fetch_splits(held_for_splits) if held_for_splits else {}
     except Exception as exc:  # noqa: BLE001
         print(f"[내계좌] 분할 확인 실패 (건너뜀): {exc}")
         held_splits = {}
@@ -1292,7 +1334,7 @@ def run_portfolio_report() -> bool:
     for a in alerts:
         print(f"[내계좌] 알림: {a['text']}")
     html_body = build_html_report(ticker_results, alerts, no_stop)
-    success = send_portfolio_email(html_body, tickers, len(alerts))
+    success = send_portfolio_email(html_body, report_tickers, len(alerts))
 
     print("\n" + "=" * 60)
     print(f"[내계좌] 완료 — 이메일 {'✅ 성공' if success else '❌ 실패'}")

@@ -344,3 +344,92 @@ def test_build_alerts_split_basis_no_fake_stop():
     assert [a["kind"] for a in plain] == ["stop"]                    # 분할을 모르면 가짜 '손절가 아래'
     fixed, _ = build_alerts(recs, res, today=date(2026, 11, 18), splits={"EMBJ": [("2026-11-16", 4.0)]})
     assert [a["kind"] for a in fixed] == ["split"] and "$78.40" in fixed[0]["text"]
+
+
+# ── 고정 종목(NBM.V) 맨 위 표시 ─────────────────────────────────────────────
+
+def test_order_report_tickers_pins_nbm_first_without_duplicates():
+    from screener.portfolio_report import order_report_tickers
+    assert order_report_tickers(["HUBS", "CELH"]) == ["NBM.V", "HUBS", "CELH"]
+    assert order_report_tickers(["HUBS", "NBM.V", "CELH"]) == ["NBM.V", "HUBS", "CELH"]
+    assert order_report_tickers([]) == ["NBM.V"]
+
+
+def test_build_html_report_pins_nbm_at_top_with_cad_price_and_badge():
+    from screener.portfolio_report import build_html_report
+    dummy_tf = {tf: {"rsi": 50.0, "macd_hist": 0.01, "volume_ratio": 1.0} for tf in ("1H", "4H", "Daily", "Weekly", "Monthly")}
+    results = {
+        "HUBS": {**dummy_tf, "_price": 190.59},
+        "NBM.V": {**dummy_tf, "_price": 0.145, "_pinned_only": True},
+    }
+    html = build_html_report(results)
+    assert html.index("NBM.V") < html.index("HUBS")
+    assert "(네오배터리)" in html and "관심 고정" in html and "C$0.1450" in html
+
+    held_results = {
+        "HUBS": {**dummy_tf, "_price": 190.59},
+        "NBM.V": {**dummy_tf, "_price": 0.145},
+    }
+    held_html = build_html_report(held_results)
+    assert held_html.index("NBM.V") < held_html.index("HUBS")
+    assert "(네오배터리)" in held_html and "관심 고정" not in held_html
+
+
+def test_run_portfolio_report_includes_unheld_nbm_at_top_without_writing_sheet(monkeypatch):
+    """비보유 NBM.V 는 이메일 맨 위에 포함하되 시트 업데이트·보유 평균상관·손절가 경고에는 섞지 않는다."""
+    import paper_trading.portfolio as pt_portfolio
+    import screener.portfolio_report as pr
+
+    idx = pd.bdate_range("2025-01-01", periods=200)
+    rng = np.random.default_rng(11)
+    spy_df = pd.DataFrame({"Close": 500.0 * np.cumprod(1 + rng.normal(0, 0.01, len(idx)))}, index=idx)
+
+    monkeypatch.setattr(pt_portfolio, "fetch_splits", lambda tickers: {})
+    monkeypatch.setattr(pr, "MY_ACCOUNT_REPORT_ENABLED", True)
+    monkeypatch.setattr(pr, "fetch_my_tickers", lambda: (
+        ["HUBS", "CELH"],
+        {"HUBS": 2, "CELH": 3},
+        [
+            {"티커": "HUBS", "손절가": "150", "_row": "2", "_closed": "", "_sample": ""},
+            {"티커": "CELH", "손절가": "25", "_row": "3", "_closed": "", "_sample": ""},
+        ],
+    ))
+    monkeypatch.setattr(pr, "sync_trade_status", lambda recs: 0)
+
+    def fake_analyze(t):
+        s = pd.Series(100.0 * np.cumprod(1 + rng.normal(0, 0.015, len(idx))), index=idx)
+        return {
+            **{tf: {"rsi": 45.0, "macd_hist": 0.01, "volume_ratio": 1.0} for tf in pr.TIMEFRAMES},
+            "_price": 0.14 if t == "NBM.V" else 100.0,
+            "_atr_pct": 0.03,
+            "_daily_close": s,
+            "_close_3y": s,
+            "_earnings": None,
+        }
+
+    monkeypatch.setattr(pr, "analyze_ticker", fake_analyze)
+    monkeypatch.setattr(pr, "_fetch_ohlcv", lambda t, interval, period: spy_df)
+    monkeypatch.setattr(pr, "fetch_flags", lambda tickers, earnings=None: {})
+    monkeypatch.setattr(pr, "yf_accepts", lambda t: [])
+    monkeypatch.setattr(pr, "_open_sheet", lambda: None)
+    monkeypatch.setattr(pr, "update_watchlist", lambda sheet: [])
+    monkeypatch.setattr(pr, "squeeze_alerts", lambda tickers: [])
+
+    sheet_written = {}
+    monkeypatch.setattr(pr, "update_sheet_with_indicators",
+                        lambda res, rmap: sheet_written.update(rmap=dict(rmap), res=res))
+    emailed = {}
+
+    def fake_send(html_body, tickers, n_alerts=0):
+        emailed.update(html=html_body, tickers=list(tickers), n_alerts=n_alerts)
+        return True
+
+    monkeypatch.setattr(pr, "send_portfolio_email", fake_send)
+    assert pr.run_portfolio_report() is True
+    assert emailed["tickers"] == ["NBM.V", "HUBS", "CELH"]
+    card = emailed["html"][emailed["html"].index('<div class="card">'):]
+    assert card.index("NBM.V") < card.index("HUBS")
+    assert "손절가가 비어 있는 종목" not in emailed["html"]
+    assert set(sheet_written["rmap"]) == {"HUBS", "CELH"}
+    assert sheet_written["res"]["NBM.V"]["_avg_corr"] is None
+    assert sheet_written["res"]["HUBS"]["_avg_corr"] is not None

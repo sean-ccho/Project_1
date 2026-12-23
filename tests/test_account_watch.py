@@ -233,15 +233,73 @@ def test_summary_weighted_buy_cad_and_totals():
     title, body = aw.build_summary(rows, quotes, NOW)
     assert title == "내계좌 11:07 · SPY +1.00%"
     lines = body.splitlines()
-    assert lines[0] == "A $120.00 · 오늘 +9.1% · 매수 대비 +0.0%"   # 수량 가중 매수가 (100 + 2×130) / 3 = 120
-    assert lines[1] == "NBM.V C$0.14 · 오늘 -6.7% · 매수 대비 -30.0%"
+    # 고정 종목 NBM.V 가 보유 중이면 중복 없이 맨 위에 표시
+    assert lines[0] == "NBM.V (네오배터리) C$0.14 · 오늘 -6.7% · 매수 대비 -30.0%"
+    assert lines[1] == "A $120.00 · 오늘 +9.1% · 매수 대비 +0.0%"   # 수량 가중 매수가 (100 + 2×130) / 3 = 120
     assert lines[2] == "오늘 -$10 · 평가 손익 +$0 (USD)"               # 1×(120−110) + 2×(120−130)
     assert lines[3] == "오늘 -C$10 · 평가 손익 -C$60 (CAD)"
 
 
+def test_summary_pins_nbm_at_top_when_unheld_with_rsi():
+    rows = [{"티커": "HUBS", "매수가": "200", "수량": "2", "매수일": "2026-10-01"}]
+    quotes = {"HUBS": _q(190.59, prev=188.33), "NBM.V": _q(0.14, prev=0.135), "SPY": _q(700, prev=700)}
+    rsi = {
+        "NBM.V": aw.RsiTriple(44.2, 37.8, 31.5),
+        "HUBS": aw.RsiTriple(38.8, 42.7, None),
+    }
+    _, body = aw.build_summary(rows, quotes, NOW, rsi=rsi)
+    lines = body.splitlines()
+    assert lines[0] == "NBM.V (네오배터리) C$0.14 · 오늘 +3.7%"
+    assert lines[1] == "  RSI 일 44.2 · 주 37.8 · 월 31.5"
+    assert lines[2] == ""
+    assert lines[3] == "HUBS $190.59 · 오늘 +1.2% · 매수 대비 -4.7%"
+    assert lines[4] == "  RSI 일 38.8 · 주 42.7 · 월 —"
+    assert lines[5] == "오늘 +$5 · 평가 손익 -$19 (USD)"
+    assert "CAD" not in body  # 비보유 NBM.V 는 계좌 손익 합계에 넣지 않는다
+
+
 def test_summary_missing_quote_line():
-    _, body = aw.build_summary([{"티커": "GONE"}], {}, NOW)
+    _, body = aw.build_summary([{"티커": "GONE"}], {}, NOW, pinned=())
     assert body == "GONE 시세 없음"
+    _, with_pinned = aw.build_summary([{"티커": "GONE"}], {}, NOW)
+    assert with_pinned.splitlines() == ["NBM.V (네오배터리) 시세 없음", "", "GONE 시세 없음"]
+
+
+def test_rsi_from_close_daily_weekly_monthly_and_live_overlay():
+    from screener.chart_ma import pine_rsi
+    from screener.ma_cross import to_bars
+
+    idx = pd.bdate_range("2024-01-02", periods=450)
+    rng = np.random.default_rng(7)
+    close = pd.Series(100.0 * np.cumprod(1.0 + rng.normal(0.0005, 0.015, len(idx))), index=idx)
+    res = aw.rsi_from_close(close)
+    assert res.daily == round(float(pine_rsi(close, 14).iloc[-1]), 1)
+    assert res.weekly == round(float(pine_rsi(to_bars(close, "W"), 14).iloc[-1]), 1)
+    assert res.monthly == round(float(pine_rsi(to_bars(close, "M"), 14).iloc[-1]), 1)
+    assert all(0.0 <= v <= 100.0 for v in (res.daily, res.weekly, res.monthly))
+
+    # 장중 시세 급등 덮어쓰기 → 일·주·월 RSI 모두 즉시 반응
+    next_day = (idx[-1] + pd.Timedelta(days=1)).date()
+    jumped = aw.rsi_from_close(close, Quote(price=float(close.iloc[-1]) * 1.25, prev_close=float(close.iloc[-1]),
+                                            day_high=None, day_low=None, bar_date=next_day, stale=False))
+    assert jumped.daily > res.daily and jumped.weekly > res.weekly and jumped.monthly > res.monthly
+
+    # 상장 기간이 짧은 종목(약 6개월) → 일·주봉은 계산되고 월봉은 None
+    short = close.iloc[-120:]
+    short_res = aw.rsi_from_close(short)
+    assert short_res.daily is not None and short_res.weekly is not None and short_res.monthly is None
+
+
+def test_rsi_from_frame_multi_and_single_ticker():
+    idx = pd.bdate_range("2025-01-02", periods=60)
+    vals = np.linspace(10.0, 20.0, len(idx))
+    df_multi = _frame({"A": [(v, v, v, v) for v in vals]}, [d.strftime("%Y-%m-%d") for d in idx])
+    out = aw.rsi_from_frame(df_multi, {"A": "A"})
+    assert out["A"].daily == 100.0 and out["A"].monthly is None
+
+    df_single = pd.DataFrame({"Close": vals}, index=idx)
+    out_s = aw.rsi_from_frame(df_single, {"A": "A"})
+    assert out_s["A"].daily == 100.0
 
 
 # ── 상태 · 실행 ─────────────────────────────────────────────────────────────
@@ -267,6 +325,7 @@ def fake_run(monkeypatch):
     monkeypatch.setattr(aw, "read_open_rows", lambda sheet: rows)
     monkeypatch.setattr(aw, "read_watchlist", lambda sheet: [])
     monkeypatch.setattr(aw, "fetch_quotes", lambda tickers, today: quotes)
+    monkeypatch.setattr(aw, "fetch_rsi", lambda tickers, q=None: {})
     monkeypatch.setenv("NTFY_TOPIC", "test-topic")
     # 네트워크 금지 — 새 공시는 기본으로 없음(시험에서 filings 로 채움), 헤드라인은 호출을 기록
     filings: list[Filing] = []
@@ -286,7 +345,7 @@ def fake_run(monkeypatch):
         sent["bodies"].append(body)
         return ok["push"]
 
-    def mail(alerts, rows_, quotes_, now):
+    def mail(alerts, rows_, quotes_, now, rsi=None):
         sent["mail"].append(len(alerts))
         return ok["mail"]
 
@@ -397,6 +456,43 @@ def test_alert_lines_and_email_render_headlines():
     assert aw._alert_lines({"text": "x"}) == "x"
     page = aw._email_html([a], [], {})
     assert "A beats &lt;b&gt;big&lt;/b&gt;" in page and "https://news.google.com/rss/articles/x" in page
+
+
+def test_email_html_pins_nbm_at_top_and_shows_rsi():
+    alerts = [{"kind": "stop", "ticker": "HUBS", "text": "🛑 HUBS 손절가 아래"}]
+    rows = [{"티커": "HUBS", "매수가": "200", "손절가": "195", "목표가": "250"}]
+    quotes = {"HUBS": _q(190.0, prev=195.0), "NBM.V": _q(0.14, prev=0.135)}
+    rsi = {
+        "NBM.V": aw.RsiTriple(72.5, 45.0, 28.4),
+        "HUBS": aw.RsiTriple(38.8, 42.7, 34.5),
+    }
+    page = aw._email_html(alerts, rows, quotes, rsi=rsi)
+    table = page[page.index("<table"):]
+    assert "RSI (일/주/월)" in table
+    assert table.index("NBM.V (네오배터리)") < table.index("HUBS")
+    assert "C$0.14" in table and "38.8 / 42.7 / 34.5" in table
+    assert "#c0392b" in table and "72.5" in table  # 과매수 빨강
+    assert "#1e8449" in table and "28.4" in table  # 과매도 초록
+
+
+def test_run_fetches_rsi_before_split_basis_scaling(tmp_path, fake_run, monkeypatch):
+    """분할 전 시트 기준 스케일링 전에 원 Yahoo 시세로 RSI 를 계산한다."""
+    import paper_trading.portfolio as pt_portfolio
+
+    _, quotes, _ = fake_run
+    quotes["A"] = _q(25.0, prev=25.0)
+    monkeypatch.setattr(aw, "read_open_rows", lambda sheet: [{"티커": "A", "매수가": "100", "수량": "10", "매수일": "2026-10-01"}])
+    monkeypatch.setattr(pt_portfolio, "fetch_splits", lambda tickers: {"A": [("2026-10-15", 4.0)]})
+    seen_prices = []
+
+    def capture_rsi(tickers, q=None):
+        seen_prices.append((list(tickers), q["A"].price))
+        return {"A": aw.RsiTriple(50.0, 50.0, 50.0)}
+
+    monkeypatch.setattr(aw, "fetch_rsi", capture_rsi)
+    assert aw.run(tmp_path / "s.json", now=NOW) == 0
+    assert seen_prices == [(["NBM.V", "A"], 25.0)]
+    assert quotes["A"].price == pytest.approx(100.0)  # 분할 보정은 RSI 이후에 적용됨
 
 
 def test_state_sec_sent_survives_new_day_and_is_capped(tmp_path):
