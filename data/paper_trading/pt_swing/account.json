@@ -106,18 +106,38 @@
       "equity": 5148.99,
       "cash": 29.57,
       "positions": 5
+    },
+    {
+      "date": "2026-12-22",
+      "equity": 5073.78,
+      "cash": 29.57,
+      "positions": 5
+    },
+    {
+      "date": "2026-12-23",
+      "equity": 5149.25,
+      "cash": 29.57,
+      "positions": 5
     }
   ],
   "last_run": {
-    "date": "2026-12-21",
+    "date": "2026-12-23",
     "buys": [],
     "sells": [],
     "cancelled": [],
     "orders": [],
-    "candidates": [],
+    "candidates": [
+      {
+        "ticker": "PFE",
+        "score": 0.4813,
+        "strategy": "📉 바닥반등",
+        "sector": "Healthcare",
+        "close": 26.450000762939453
+      }
+    ],
     "actions": [],
-    "regime": "neutral",
+    "regime": "bull",
     "skip": "빈 슬롯 없음",
-    "pool": 0
+    "pool": 1
   }
 }

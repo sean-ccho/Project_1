@@ -1584,5 +1584,23 @@
     "defer_count": 0,
     "entry_rsi": 57.687991444776905,
     "actual_max_upside_pct": 0.0404
+  },
+  {
+    "ticker": "LEU",
+    "entry_date": "2026-12-10",
+    "exit_date": "2026-12-23",
+    "entry_price": 74.25,
+    "exit_price": 79.48999786376953,
+    "return_pct": 0.0706,
+    "holding_days": 13,
+    "highest_price": 79.83999633789062,
+    "strategy": "📉 바닥반등",
+    "star_rating": "★★★★★ (6.0)",
+    "ccs_score": 0.4542,
+    "sector": "Energy",
+    "exit_reason": "시간익절(13일,+7.1%)",
+    "defer_count": 0,
+    "entry_rsi": 35.36082942704874,
+    "actual_max_upside_pct": 0.0753
   }
 ]

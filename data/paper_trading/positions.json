@@ -1,20 +1,5 @@
 [
   {
-    "ticker": "LEU",
-    "entry_price": 74.25,
-    "entry_date": "2026-12-10",
-    "strategy": "📉 바닥반등",
-    "star_rating": "★★★★★ (6.0)",
-    "ccs_score": 0.4542,
-    "sector": "Energy",
-    "highest_price": 79.83999633789062,
-    "defer_count": 0,
-    "trailing_stop_override": null,
-    "last_defer_date": null,
-    "defer_debug": null,
-    "entry_rsi": 35.36082942704874
-  },
-  {
     "ticker": "FTNT",
     "entry_price": 189.82000732421875,
     "entry_date": "2026-12-18",
@@ -22,7 +7,7 @@
     "star_rating": "★★★★★ (12.0)",
     "ccs_score": 0.5812,
     "sector": "Technology",
-    "highest_price": 195.1300048828125,
+    "highest_price": 199.41000366210938,
     "defer_count": 0,
     "trailing_stop_override": null,
     "last_defer_date": null,
@@ -37,11 +22,26 @@
     "star_rating": "★★★★★ (6.0)",
     "ccs_score": 0.5413,
     "sector": "Healthcare",
-    "highest_price": 55.75,
+    "highest_price": 56.099998474121094,
     "defer_count": 0,
     "trailing_stop_override": null,
     "last_defer_date": null,
     "defer_debug": null,
     "entry_rsi": 38.15867620518056
+  },
+  {
+    "ticker": "CSCO",
+    "entry_price": 131.08999633789062,
+    "entry_date": "2026-12-23",
+    "strategy": "📈 모멘텀",
+    "star_rating": "★★★★★ (14.0)",
+    "ccs_score": 0.5141,
+    "sector": "Technology",
+    "highest_price": 131.08999633789062,
+    "defer_count": 0,
+    "trailing_stop_override": null,
+    "last_defer_date": null,
+    "defer_debug": null,
+    "entry_rsi": 74.89919947148341
   }
 ]
