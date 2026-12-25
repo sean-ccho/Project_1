@@ -118,10 +118,16 @@
       "equity": 5149.25,
       "cash": 29.57,
       "positions": 5
+    },
+    {
+      "date": "2026-12-24",
+      "equity": 5187.87,
+      "cash": 29.57,
+      "positions": 5
     }
   ],
   "last_run": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "buys": [],
     "sells": [],
     "cancelled": [],
@@ -129,10 +135,10 @@
     "candidates": [
       {
         "ticker": "PFE",
-        "score": 0.4813,
+        "score": 0.4189,
         "strategy": "📉 바닥반등",
         "sector": "Healthcare",
-        "close": 26.450000762939453
+        "close": 26.709999084472656
       }
     ],
     "actions": [],
