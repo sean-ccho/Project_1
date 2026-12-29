@@ -1,20 +1,5 @@
 [
   {
-    "ticker": "FTNT",
-    "entry_price": 189.82000732421875,
-    "entry_date": "2026-12-18",
-    "strategy": "📈 모멘텀",
-    "star_rating": "★★★★★ (12.0)",
-    "ccs_score": 0.5812,
-    "sector": "Technology",
-    "highest_price": 202.13999938964844,
-    "defer_count": 0,
-    "trailing_stop_override": null,
-    "last_defer_date": null,
-    "defer_debug": null,
-    "entry_rsi": 68.29218091990958
-  },
-  {
     "ticker": "BMY",
     "entry_price": 55.75,
     "entry_date": "2026-12-21",
@@ -22,7 +7,7 @@
     "star_rating": "★★★★★ (6.0)",
     "ccs_score": 0.5413,
     "sector": "Healthcare",
-    "highest_price": 56.529998779296875,
+    "highest_price": 56.93000030517578,
     "defer_count": 0,
     "trailing_stop_override": null,
     "last_defer_date": null,
@@ -43,5 +28,20 @@
     "last_defer_date": null,
     "defer_debug": null,
     "entry_rsi": 74.89919947148341
+  },
+  {
+    "ticker": "IOVA",
+    "entry_price": 6.289999961853027,
+    "entry_date": "2026-12-28",
+    "strategy": "📉 바닥반등",
+    "star_rating": "★★★★★ (8.5)",
+    "ccs_score": 0.5678,
+    "sector": "Healthcare",
+    "highest_price": 6.289999961853027,
+    "defer_count": 0,
+    "trailing_stop_override": null,
+    "last_defer_date": null,
+    "defer_debug": null,
+    "entry_rsi": 35.40655119593994
   }
 ]

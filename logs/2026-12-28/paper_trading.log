@@ -1,0 +1,34 @@
+============================================================
+[Unified Paper Trading] PT-1 실행 시작
+============================================================
+2026-12-29 05:38:07,689 [INFO] paper_trading.runner — [Runner] SP500 snapshot 로드: 130개 종목
+[Unified PT] SP500 snapshot 로드: 130개 종목
+2026-12-29 05:38:07,696 [INFO] paper_trading.runner — [Runner] NASDAQ snapshot 로드: 246개 종목
+[Unified PT] NASDAQ snapshot 로드: 246개 종목
+[Unified PT] 합산 완료: 358개 종목 (SP500 130 + NASDAQ 246개, 중복 제거 후)
+[Unified PT] 거래일(일봉 날짜): 2026-12-28
+[Unified PT] 골든크로스임박 종목: 161개
+2026-12-29 05:38:09,299 [INFO] paper_trading.engine — [PaperTrading] DEFER SKIP FTNT: volume_strong (RSI=73.3, ADX=39.7, vol_mult=0.42, vol_z=-1.03, ret_5d=+6.83%, bb_pband=0.88)
+2026-12-29 05:38:09,299 [INFO] paper_trading.engine — [PaperTrading] SELL FTNT @ 202.79 (시간익절(10일,+6.8%))
+2026-12-29 05:38:09,308 [INFO] paper_trading.candidate_selector — [전략점수 분포] ~4.0: 176 | 4.0~5.0: 37 | 5.0~5.5: 22 | 5.5~6.0: 18 | 6.0+: 102
+2026-12-29 05:38:09,318 [INFO] paper_trading.candidate_selector — [CandidateSelector] Regime=bull | Filtered=5/358 | Selected: IOVA (CCS=0.5678)
+2026-12-29 05:38:09,320 [INFO] paper_trading.engine — [PaperTrading] BUY IOVA @ 6.29 (CCS=0.5678, RSI=35)
+[Unified PT] 매도=1 매수=1 보유=3종목
+[Unified PT] 레짐=bull | 필터={'지수ETF': 3, '전략점수<6.0': 253, '바닥반등_52주과열': 0, '판단등급_미달': 91, '과열_차단': 0, '유동성_부족': 0, '어닝_임박': 0, '보유_중복': 0, '같은회사_중복': 0, '모멘텀_ADX부족': 5, '바닥_RSI데드존': 1, '섹터_집중': 0, '_통과': 5, '_전체': 358}
+[Unified PT] Top5 후보:
+  IOVA   CCS=0.5678 전략=📉 바닥반등 섹터=Healthcare
+  FIG    CCS=0.4870 전략=📉 바닥반등 섹터=Technology
+  CENX   CCS=0.4591 전략=📉 바닥반등 섹터=Basic Materials
+2026-12-29 05:38:11,042 [INFO] paper_trading.sheet_sync — [SheetSync] 거래로그 다시 쓰기: 페이퍼_거래로그 145줄
+2026-12-29 05:38:12,157 [INFO] paper_trading.sheet_sync — [SheetSync] 포지션현황 업데이트: 3개 종목
+2026-12-29 05:38:13,360 [INFO] paper_trading.sheet_sync — [SheetSync] 성과요약 업데이트: 71건 거래
+[Unified PT] 구글 시트 동기화 완료
+[OHLCV] 배치 다운로드 1/2 (50개 종목, period=2y)...
+[OHLCV] 배치 다운로드 2/2 (19개 종목, period=2y)...
+[DataValidator] 데이터 품질 경고 1건 — 정보용, 데이터는 그대로 씀
+  상장 이후 종가 빈 값 30% 넘음 — 1종목: ACA 98%
+[Unified PT] $5,000 계좌 탭 '페이퍼_계좌' 동기화 완료
+[Email] 페이퍼 트레이딩 알림 발송 완료 (매도 1건, 매수 1건, 재평가 0건, 재평가실패 1건, 후보 3건) → chunghwan14@gmail.com
+============================================================
+[Unified Paper Trading] 완료
+============================================================

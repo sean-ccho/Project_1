@@ -1602,5 +1602,23 @@
     "defer_count": 0,
     "entry_rsi": 35.36082942704874,
     "actual_max_upside_pct": 0.0753
+  },
+  {
+    "ticker": "FTNT",
+    "entry_date": "2026-12-18",
+    "exit_date": "2026-12-28",
+    "entry_price": 189.82000732421875,
+    "exit_price": 202.7899932861328,
+    "return_pct": 0.0683,
+    "holding_days": 10,
+    "highest_price": 202.7899932861328,
+    "strategy": "📈 모멘텀",
+    "star_rating": "★★★★★ (12.0)",
+    "ccs_score": 0.5812,
+    "sector": "Technology",
+    "exit_reason": "시간익절(10일,+6.8%)",
+    "defer_count": 0,
+    "entry_rsi": 68.29218091990958,
+    "actual_max_upside_pct": 0.0683
   }
 ]
