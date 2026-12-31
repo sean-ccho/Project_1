@@ -22,7 +22,7 @@
     "star_rating": "★★★★★ (14.0)",
     "ccs_score": 0.5141,
     "sector": "Technology",
-    "highest_price": 134.9499969482422,
+    "highest_price": 137.3800048828125,
     "defer_count": 0,
     "trailing_stop_override": null,
     "last_defer_date": null,
@@ -30,18 +30,18 @@
     "entry_rsi": 74.89919947148341
   },
   {
-    "ticker": "IOVA",
-    "entry_price": 6.289999961853027,
-    "entry_date": "2026-12-28",
-    "strategy": "📉 바닥반등",
-    "star_rating": "★★★★★ (8.5)",
-    "ccs_score": 0.5678,
-    "sector": "Healthcare",
-    "highest_price": 6.289999961853027,
+    "ticker": "META",
+    "entry_price": 705.1900024414062,
+    "entry_date": "2026-12-30",
+    "strategy": "📈 모멘텀",
+    "star_rating": "★★★★★ (13.0)",
+    "ccs_score": 0.7125,
+    "sector": "Communication Services",
+    "highest_price": 705.1900024414062,
     "defer_count": 0,
     "trailing_stop_override": null,
     "last_defer_date": null,
     "defer_debug": null,
-    "entry_rsi": 35.40655119593994
+    "entry_rsi": 57.04204616602268
   }
 ]

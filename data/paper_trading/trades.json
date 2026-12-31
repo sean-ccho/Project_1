@@ -1620,5 +1620,23 @@
     "defer_count": 0,
     "entry_rsi": 68.29218091990958,
     "actual_max_upside_pct": 0.0683
+  },
+  {
+    "ticker": "IOVA",
+    "entry_date": "2026-12-28",
+    "exit_date": "2026-12-30",
+    "entry_price": 6.289999961853027,
+    "exit_price": 6.070000171661377,
+    "return_pct": -0.035,
+    "holding_days": 2,
+    "highest_price": 6.289999961853027,
+    "strategy": "📉 바닥반등",
+    "star_rating": "★★★★★ (8.5)",
+    "ccs_score": 0.5678,
+    "sector": "Healthcare",
+    "exit_reason": "교체→META",
+    "defer_count": 0,
+    "entry_rsi": 35.40655119593994,
+    "actual_max_upside_pct": 0.0
   }
 ]
