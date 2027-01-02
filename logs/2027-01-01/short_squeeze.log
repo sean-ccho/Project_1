@@ -1,0 +1,4 @@
+[공매도] FINRA 2026-12-15 기준 22,600종목
+[숏스퀴즈] 나스닥 스크리너 실패 → FTP 상장 목록으로 대신: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=60)
+[ticker_fetcher] 나스닥 FTP 서버에서 종목 리스트 다운로드 중...
+[숏스퀴즈] 실패 (건너뜀): [Errno 110] Connection timed out
